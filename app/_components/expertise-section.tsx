@@ -138,7 +138,7 @@ export default function ExpertiseSection() {
       </div>
       <div className="main-class-project">
         <div className="mt-48 group lg:w-3/4">
-          <Link href={"/projects/playcope-web"}>
+          <Link href={"/projects/puntrr"}>
             <div className="w-full overflow-hidden bg-black">
               <Image
                 placeholder="blur"
