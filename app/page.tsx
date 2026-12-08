@@ -1,12 +1,17 @@
 "use client";
 import { SimplexNoise } from "@paper-design/shaders-react";
-import { ArrowRight, DownloadCloud, Sparkles } from "lucide-react";
+import { DownloadCloud, Sparkles } from "lucide-react";
 import { motion } from "motion/react";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { HeroSection } from "~/components/hero-section";
 import { NavBar } from "~/components/nav-bar";
+import { BrutalButton } from "~/components/ui/brutal-button";
 import ExpertiseSection from "./_components/expertise-section";
+import { FeaturedWork } from "./_components/featured-work";
+import { LatestWriting } from "./_components/latest-writing";
+import { ProcessSection } from "./_components/process-section";
+import { StackMarquee } from "./_components/stack-marquee";
+import { TestimonialsSection } from "./_components/testimonials-section";
 
 export default function Home() {
   return (
@@ -14,24 +19,23 @@ export default function Home() {
       <NavBar />
 
       <HeroSection />
-      <div className="flex">
-        <div className="w-full" />
-        <div className="w-full md:w-0" />
-        <div className="w-full bg-black">
-          <div className="px-0 py-6 overflow-hidden bg-white border border-black hover:-translate-y-3 border-t-transparent group transition-all duration-300 hover:translate-x-3 hover:border-t-black">
-            <div className="flex px-6 text-lg font-semibold gap-1">
-              <ArrowRight className="-translate-x-12 transition-all duration-300 group-hover:translate-x-0" />
-              <div className="group-hover:translate-x-2 transition-all duration-300 group-hover:scale-105 whitespace-nowrap">
-                View My Works
-              </div>
-              <div className="ml-auto">
-                <Sparkles className="group-hover:animate-bounce" />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="w-full" />
-        <div className="w-full" />
+      {/* CTAs sit in grid columns 2 and 3 on desktop, stacked on mobile */}
+      <div className="flex flex-col md:flex-row">
+        <div className="hidden w-full md:block" />
+        <BrutalButton
+          href="/projects"
+          label="View My Works"
+          icon={Sparkles}
+          className="w-full"
+        />
+        <BrutalButton
+          href="/resume.pdf"
+          label="Download my Resume"
+          icon={DownloadCloud}
+          external
+          className="w-full"
+        />
+        <div className="hidden w-full md:block" />
       </div>
       <motion.section
         initial={{ y: 60, opacity: 0 }}
@@ -45,6 +49,12 @@ export default function Home() {
         </div>
       </motion.section>
       <ExpertiseSection />
+      <FeaturedWork />
+      <ProcessSection />
+      <StackMarquee />
+      <TestimonialsSection />
+      <LatestWriting />
+      <div className="mb-36" />
     </main>
   );
 }
@@ -159,37 +169,5 @@ function Marquee({
         <span className="pr-4">{content}</span>
       </motion.div>
     </div>
-  );
-}
-
-function DownloadResumeButton() {
-  return (
-    <Link href={"/resume.pdf"} rel="noopener noreferrer">
-      <div className="flex">
-        <div className="w-full" />
-        <div className="w-full md:w-0" />
-        <motion.div
-          initial={{ y: 50, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="w-full bg-black"
-        >
-          <div className="px-0 py-6 overflow-hidden bg-white border border-black hover:-translate-y-3 border-t-transparent group transition-all duration-300 hover:translate-x-3 hover:border-t-black">
-            <div className="flex px-6 text-lg font-semibold gap-1">
-              <ArrowRight className="-translate-x-12 transition-all duration-300 group-hover:translate-x-0" />
-              <div className="group-hover:translate-x-2 transition-all duration-300 group-hover:scale-105 whitespace-nowrap">
-                Download my Resume
-              </div>
-              <div className="ml-auto">
-                <DownloadCloud className="group-hover:animate-bounce" />
-              </div>
-            </div>
-          </div>
-        </motion.div>
-        <div className="w-full" />
-        <div className="w-full" />
-      </div>
-    </Link>
   );
 }

@@ -1,23 +1,15 @@
 "use client";
 import {
-  ArrowRight,
   ArrowRightIcon,
   CodeIcon,
-  Globe,
   PaletteIcon,
   ServerIcon,
   SmartphoneIcon,
   SparkleIcon,
-  Sparkles,
 } from "lucide-react";
+import { motion } from "motion/react";
 import React from "react";
 import { TextGenerateEffect } from "~/components/ui/text-generate";
-import { motion } from "motion/react";
-import Image from "next/image";
-import puntrrWeb from "~/public/projects/puntrr-web.png";
-import Link from "next/link";
-import playcopeWeb from "~/public/projects/playcope-web.png";
-import saveCircleWeb from "~/public/projects/savecircle-web.png";
 
 const skills = [
   {
@@ -134,169 +126,6 @@ export default function ExpertiseSection() {
               </div>
             </motion.div>
           ))}
-        </div>
-      </div>
-      <div className="main-class-project">
-        <div className="mt-48 group lg:w-3/4">
-          <Link href={"/projects/puntrr"}>
-            <div className="w-full overflow-hidden bg-black">
-              <Image
-                placeholder="blur"
-                alt="playcope-web"
-                src={puntrrWeb}
-                className="hover:scale-[1.03] transition-all duration-300 w-full"
-              />
-            </div>
-          </Link>
-          <div className="relative p-6 py-4 overflow-hidden bg-white border border-t-0 border-black lg:w-2/3">
-            <div className="absolute inset-0 bg-black -translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.22,1,0.36,1]" />
-            <div className="relative z-10 group-hover:selection:bg-white group-hover:selection:text-black">
-              <TextGenerateEffect
-                words="Puntrr"
-                className="text-5xl font-bold lg:text-7xl transition-all duration-300 group-hover:text-white"
-              />
-              <div className="flex items-center mt-2 text-sm font-bold tracking-widest uppercase gap-3 opacity-80 group-hover:text-white transition-colors duration-300">
-                <span>Sports</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-black group-hover:bg-white transition-colors duration-300" />
-                <span>AI Predictions</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-black group-hover:bg-white transition-colors duration-300" />
-                <span>Machine Learning</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-black group-hover:bg-white transition-colors duration-300" />
-                <span>Analysis</span>
-              </div>
-            </div>
-          </div>
-          <div className="flex bg-white lg:w-1/3">
-            <div className="w-full bg-black">
-              <div className="px-0 py-6 overflow-hidden bg-white border border-black hover:-translate-y-3 border-t-transparent group transition-all duration-300 hover:translate-x-3 hover:border-t-black">
-                <div className="flex px-6 text-lg font-semibold gap-1">
-                  <ArrowRight className="-translate-x-12 transition-all duration-300 group-hover:translate-x-0" />
-                  <div className="group-hover:translate-x-2 transition-all duration-300 group-hover:scale-105 whitespace-nowrap">
-                    Web
-                  </div>
-                  <div className="ml-auto">
-                    <Globe className="group-hover:animate-bounce" />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="w-full bg-black">
-              <div className="px-0 py-6 overflow-hidden bg-white border border-l-0 border-black hover:-translate-y-3 border-t-transparent group transition-all duration-300 hover:translate-x-3 hover:border-t-black hover:border-l">
-                <div className="flex px-6 text-lg font-semibold gap-1">
-                  <ArrowRight className="-translate-x-12 transition-all duration-300 group-hover:translate-x-0" />
-                  <div className="group-hover:translate-x-2 transition-all duration-300 group-hover:scale-105 whitespace-nowrap">
-                    Mobile
-                  </div>
-                  <div className="ml-auto">
-                    <SmartphoneIcon className="group-hover:animate-bounce" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        {/* Playcope */}
-        <div className="lg:w-1/2 lg:-translate-y-48 lg:ml-auto group">
-          <div className="overflow-hidden bg-black">
-            <Image
-              alt="Playcope"
-              placeholder="blur"
-              src={playcopeWeb}
-              className="hover:scale-[1.03] transition-all duration-300 w-full"
-            />
-          </div>
-
-          <div className="relative p-6 py-4 overflow-hidden bg-white border border-t-0 border-black">
-            <div className="absolute inset-0 bg-black -translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.22,1,0.36,1] " />
-            <div className="relative z-10 group-hover:selection:bg-white group-hover:selection:text-black">
-              <TextGenerateEffect
-                words="Playcope"
-                className="text-5xl font-bold lg:text-7xl transition-all duration-300 group-hover:text-white"
-              />
-              <div className="flex items-center mt-2 text-sm font-bold tracking-widest uppercase gap-3 opacity-80 group-hover:text-white transition-colors duration-300">
-                <span>Sports</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-black group-hover:bg-white transition-colors duration-300" />
-                <span>Data Ecosystem</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-black group-hover:bg-white transition-colors duration-300" />
-                <span>Data Aggregation</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-black group-hover:bg-white transition-colors duration-300" />
-                <span>Data Labeling</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex w-1/2 bg-white max-lg:mx-auto lg:ml-auto">
-            <div className="w-full bg-black">
-              <div className="px-0 py-6 overflow-hidden bg-white border border-black hover:-translate-y-3 border-t-transparent group transition-all duration-300 hover:translate-x-3 hover:border-t-black">
-                <div className="flex px-6 text-lg font-semibold gap-1">
-                  <ArrowRight className="-translate-x-12 transition-all duration-300 group-hover:translate-x-0" />
-                  <div className="group-hover:translate-x-2 transition-all duration-300 group-hover:scale-105 whitespace-nowrap">
-                    Web
-                  </div>
-                  <div className="ml-auto">
-                    <Globe className="group-hover:animate-bounce" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* SaveCircle */}
-        <div className="lg:w-1/2 lg:-translate-y-96 group">
-          <div className="overflow-hidden">
-            <Image
-              alt="SaveCircle"
-              src={saveCircleWeb}
-              className="hover:scale-[1.03] transition-all duration-300 w-full"
-            />
-          </div>
-
-          <div className="relative p-3 py-3 overflow-hidden bg-white border border-t-0 border-black">
-            <div className="absolute inset-0 bg-black -translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.22,1,0.36,1]" />
-            <div className="relative z-10 group-hover:selection:bg-white group-hover:selection:text-black">
-              <TextGenerateEffect
-                words="SaveCircle"
-                className="text-5xl font-bold lg:text-7xl transition-all duration-300 group-hover:text-white"
-              />
-              <div className="flex items-center mt-2 text-sm font-bold tracking-widest uppercase gap-3 opacity-80 group-hover:text-white transition-colors duration-300">
-                <span>Finance</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-black group-hover:bg-white transition-colors duration-300" />
-                <span>FinTech</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-black group-hover:bg-white transition-colors duration-300" />
-                <span>Investment & Planning</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex bg-white lg:w-1/2">
-            <div className="w-full bg-black">
-              <div className="px-0 py-6 overflow-hidden bg-white border border-black hover:-translate-y-3 border-t-transparent group transition-all duration-300 hover:translate-x-3 hover:border-t-black">
-                <div className="flex px-6 text-lg font-semibold gap-1">
-                  <ArrowRight className="-translate-x-12 transition-all duration-300 group-hover:translate-x-0" />
-                  <div className="group-hover:translate-x-2 transition-all duration-300 group-hover:scale-105 whitespace-nowrap">
-                    Web
-                  </div>
-                  <div className="ml-auto">
-                    <Globe className="group-hover:animate-bounce" />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="w-full bg-black">
-              <div className="px-0 py-6 overflow-hidden bg-white border border-l-0 border-black hover:-translate-y-3 border-t-transparent group transition-all duration-300 hover:translate-x-3 hover:border-t-black hover:border-l">
-                <div className="flex px-6 text-lg font-semibold gap-1">
-                  <ArrowRight className="-translate-x-12 transition-all duration-300 group-hover:translate-x-0" />
-                  <div className="group-hover:translate-x-2 transition-all duration-300 group-hover:scale-105 whitespace-nowrap">
-                    Mobile
-                  </div>
-                  <div className="ml-auto">
-                    <SmartphoneIcon className="group-hover:animate-bounce" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
