@@ -15,11 +15,12 @@ import puntrr from "~/public/og/puntrr.jpg";
 import saveCircle from "~/public/og/savecircle.jpg";
 
 /**
- * Where a shared link's picture is loaded from. It has to be an address that
- * works: Vercel says which one it serves, and everywhere else it's my domain.
+ * Where a shared link's picture is loaded from, so it has to be an address that
+ * works. Not VERCEL_PROJECT_PRODUCTION_URL: that names any domain attached to
+ * the project, even one nobody has registered.
  */
-export const SITE = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+export const SITE = process.env.VERCEL
+  ? "https://rafe-esin.vercel.app"
   : "https://rafe-esin.cv";
 
 /**
@@ -29,7 +30,7 @@ export const SITE = process.env.VERCEL_PROJECT_PRODUCTION_URL
 const pictures: Record<string, { image: StaticImageData; alt: string }> = {
   home: {
     image: home,
-    alt: "A wall of app screens above the name Rafe Esin, founding engineer: mobile, web and cloud",
+    alt: "A wall of app screens above the name Rafe Esin, software engineer: mobile, web and cloud",
   },
   projects: { image: projects, alt: "A slice of the artwork from each of nine projects" },
   about: { image: about, alt: "The number 12,145 made of dots, one per GitHub contribution" },

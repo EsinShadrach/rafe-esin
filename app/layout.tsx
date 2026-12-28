@@ -11,7 +11,7 @@ const geist = localFont({ src: "./fonts/Geist.woff2", weight: "100 900" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   ...share({
-    title: "Shadrach Rafe Esin — Founding engineer",
+    title: "Shadrach Rafe Esin — Software engineer",
     description:
       "I build cross-platform apps that don't just work, they wow. Live football in 180K+ pockets, the control room for an African cloud, and movie night in sync.",
     path: "/",

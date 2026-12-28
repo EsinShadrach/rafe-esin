@@ -16,7 +16,7 @@ import { WorkHistory } from "./_components/work-history";
 export const metadata = share({
   title: "About — Shadrach Esin",
   description:
-    "Shadrach Rafe Esin is a founding software engineer at PuntrrAI and Pantech Dynamics, building mobile apps, web products and the systems behind them.",
+    "Shadrach Rafe Esin is a software engineer at PuntrrAI and Pantech Dynamics, building mobile apps, web products and the systems behind them.",
   path: "/about",
   picture: "about",
 });
