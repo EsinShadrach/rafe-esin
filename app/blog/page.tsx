@@ -1,17 +1,18 @@
 import { PenLine } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import React from "react";
 import { NavBar } from "~/components/nav-bar";
 import { BrutalButton } from "~/components/ui/brutal-button";
 import { PageHeader } from "~/components/ui/page-header";
 import { formatPostDate, sortedPosts } from "~/lib/posts";
+import { share } from "~/lib/share";
 
-export const metadata: Metadata = {
+export const metadata = share({
   title: "Blog — Shadrach Esin",
   description:
     "Notes on mobile engineering, Flutter, backend architecture, and building products that feel good to use.",
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (

@@ -5,6 +5,7 @@ import { NavBar } from "~/components/nav-bar";
 import { BrutalButton } from "~/components/ui/brutal-button";
 import { formatPostDate, getPost, posts } from "~/lib/posts";
 import { BoxLines } from "~/components/ui/box-lines";
+import { share } from "~/lib/share";
 
 type Params = { params: { slug: string } };
 
@@ -16,16 +17,12 @@ export function generateMetadata({ params }: Params): Metadata {
   const post = getPost(params.slug);
   if (!post) return { title: "Post not found — Shadrach Esin" };
 
-  return {
+  return share({
     title: `${post.title} — Shadrach Esin`,
     description: post.excerpt,
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.excerpt,
-      publishedTime: post.date,
-    },
-  };
+    path: `/blog/${post.slug}`,
+    type: "article",
+  });
 }
 
 export default function BlogPostPage({ params }: Params) {

@@ -11,7 +11,7 @@ import { answer, LOOP, steps, voices, voicesAt } from "./voices";
 
 // The app's own typeface, and one that has every letter these languages need.
 const interTight = localFont({
-  src: "../../../app/fonts/InterTight-SemiBold.ttf",
+  src: "../../../app/fonts/InterTight-SemiBold.woff2",
   weight: "600",
   preload: false,
 });

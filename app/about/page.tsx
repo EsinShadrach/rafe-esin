@@ -1,5 +1,4 @@
 import { SendHorizontal, UserRound } from "lucide-react";
-import type { Metadata } from "next";
 import React from "react";
 import { CommitsIcon } from "~/components/icons/commits";
 import { NavBar } from "~/components/nav-bar";
@@ -10,14 +9,17 @@ import { CornerCells } from "~/components/ui/corner-cells";
 import { DisplayHeading } from "~/components/ui/display-heading";
 import { SectionHeading } from "~/components/ui/section-heading";
 import { SplitLabel } from "~/components/ui/split-label";
+import { share } from "~/lib/share";
 import { CommitField } from "./_components/commit-field";
 import { WorkHistory } from "./_components/work-history";
 
-export const metadata: Metadata = {
+export const metadata = share({
   title: "About — Shadrach Esin",
   description:
     "Shadrach Rafe Esin is a founding software engineer at PuntrrAI and Pantech Dynamics, building mobile apps, web products and the systems behind them.",
-};
+  path: "/about",
+  picture: "about",
+});
 
 const PAD = "p-[calc(var(--unit)*0.36)] md:p-[calc(var(--unit)*0.5)]";
 

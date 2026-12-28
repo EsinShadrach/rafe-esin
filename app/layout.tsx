@@ -1,59 +1,30 @@
-import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { GridLines } from "~/components/utils/lines";
+import { share, SITE } from "~/lib/share";
 import "./globals.css";
 import { Footer } from "./_components/footer";
 
+// Geist, trimmed to the letters this site can use.
+const geist = localFont({ src: "./fonts/Geist.woff2", weight: "100 900" });
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rafe-esin.com"),
-  title: "Shadrach Esin - Portfolio",
-  description:
-    "Explore the portfolio of Shadrach Esin, showcasing creative works and projects. Discover a collection of design, development, and creative endeavors.",
-  applicationName: "Shadrach Esin Portfolio",
-  authors: [{ name: "Shadrach Esin", url: "https://rafe-esin.com" }],
-  keywords: [
-    "Shadrach Esin",
-    "Rafe Esin",
-    "Portfolio",
-    "Projects",
-    "Design",
-    "Development",
-    "Creative Works",
-    "App Development",
-    "Web Development",
-    "Front End Development",
-    "Back End development",
-  ],
+  metadataBase: new URL(SITE),
+  ...share({
+    title: "Shadrach Rafe Esin — Founding engineer",
+    description:
+      "I build cross-platform apps that don't just work, they wow. Live football in 180K+ pockets, the control room for an African cloud, and movie night in sync.",
+    path: "/",
+  }),
+  applicationName: "Shadrach Rafe Esin",
+  authors: [{ name: "Shadrach Rafe Esin", url: SITE }],
   referrer: "origin",
-  openGraph: {
-    type: "website",
-    url: "https://rafe-esin.com",
-    title: "Shadrach Esin - Portfolio",
-    description:
-      "Explore the portfolio of Shadrach Esin, showcasing creative works and projects.",
-    siteName: "Shadrach Esin Portfolio",
-    locale: "en_US",
-    emails: ["rafeesin@gmail.com"],
-  },
-  twitter: {
-    site: "@rafeesin",
-    creator: "@rafeesin",
-    title: "Shadrach Esin - Portfolio",
-    description:
-      "Explore the portfolio of Shadrach Esin, showcasing creative works and projects.",
-  },
   appleWebApp: {
     capable: true,
-    title: "Shadrach Esin Portfolio",
+    title: "Rafe Esin",
     statusBarStyle: "black-translucent",
   },
-  formatDetection: {
-    telephone: false,
-  },
-  abstract:
-    "Explore the creative journey and professional accomplishments of Shadrach Esin through an impressive portfolio of design, development, and other creative projects.",
-  category: "Portfolio",
-  classification: "Personal Portfolio",
+  formatDetection: { telephone: false },
   robots: { index: true, follow: true },
 };
 
@@ -64,7 +35,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="bg-white-bg">
-      <body className={`${GeistSans.className} overflow-x-hidden`}>
+      <body className={`${geist.className} overflow-x-hidden`}>
         <GridLines />
         <div className="relative z-10">{children}</div>
         <Footer />

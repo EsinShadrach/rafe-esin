@@ -8,6 +8,7 @@ import {
 } from "~/components/icons/expertise";
 import { BrutalButton } from "~/components/ui/brutal-button";
 import { ScrollDrift } from "~/components/ui/scroll-drift";
+import { RestOffScreen } from "~/components/ui/rest-off-screen";
 import { SectionHeading } from "~/components/ui/section-heading";
 
 const skills = [
@@ -47,7 +48,7 @@ const skills = [
 
 export default function ExpertiseSection() {
   return (
-    <section className="mt-[calc(var(--unit)*2)]">
+    <RestOffScreen className="mt-[calc(var(--unit)*2)]">
       <div className="flex flex-wrap items-start justify-between gap-y-10">
         <SectionHeading
           title="*Expertise*"
@@ -104,6 +105,6 @@ export default function ExpertiseSection() {
           </li>
         ))}
       </ul>
-    </section>
+    </RestOffScreen>
   );
 }

@@ -1,27 +1,30 @@
-import { AlarmClock, AtSign, Github, Linkedin, Twitter } from "lucide-react";
-import type { Metadata } from "next";
+import { AlarmClock, AtSign, Github, Linkedin } from "lucide-react";
 import React from "react";
 import { PostIcon } from "~/components/icons/post";
+import { XIcon } from "~/components/icons/x";
 import { NavBar } from "~/components/nav-bar";
 import { BoxLines } from "~/components/ui/box-lines";
 import { CornerCells } from "~/components/ui/corner-cells";
 import { DisplayHeading } from "~/components/ui/display-heading";
 import { LiftPlate } from "~/components/ui/lift-plate";
 import { SplitLabel } from "~/components/ui/split-label";
+import { share } from "~/lib/share";
 import { Postcard } from "./_components/postcard";
 import { TwoClocks } from "./_components/two-clocks";
 
-export const metadata: Metadata = {
+export const metadata = share({
   title: "Contact — Shadrach Esin",
   description:
     "Send Shadrach Rafe Esin a postcard about a full-time engineering role, something to build, or just to say hello.",
-};
+  path: "/contact",
+  picture: "contact",
+});
 
 const elsewhere = [
   {
     name: "LinkedIn",
-    handle: "shadrach-rafe-esin",
-    href: "https://www.linkedin.com/in/shadrach-rafe-esin",
+    handle: "shadrach-rafe-esin-163125271",
+    href: "https://www.linkedin.com/in/shadrach-rafe-esin-163125271",
     icon: Linkedin,
   },
   {
@@ -34,7 +37,7 @@ const elsewhere = [
     name: "X",
     handle: "@rsty_rafe",
     href: "https://x.com/rsty_rafe",
-    icon: Twitter,
+    icon: XIcon,
   },
 ];
 

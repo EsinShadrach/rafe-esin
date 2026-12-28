@@ -1,15 +1,16 @@
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import React from "react";
+import { XIcon } from "~/components/icons/x";
 import { BrutalButton } from "~/components/ui/brutal-button";
 
 const socials = [
   { name: "GitHub", href: "https://github.com/EsinShadrach", icon: Github },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/shadrach-rafe-esin",
+    href: "https://www.linkedin.com/in/shadrach-rafe-esin-163125271",
     icon: Linkedin,
   },
-  { name: "X", href: "https://x.com/rsty_rafe", icon: Twitter },
+  { name: "X", href: "https://x.com/rsty_rafe", icon: XIcon },
   { name: "Email", href: "mailto:rafeesin@gmail.com", icon: Mail },
 ];
 

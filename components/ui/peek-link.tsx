@@ -9,8 +9,9 @@ import {
 } from "motion/react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FOLLOW_SPRING } from "~/lib/motion";
+import { whenSettled } from "~/lib/when-settled";
 
 /**
  * An inline link that shows a picture of where it goes. The picture sits above
@@ -27,6 +28,7 @@ export function PeekLink({
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const [wanted, setWanted] = useState(false);
   const reduceMotion = useReducedMotion();
   const x = useSpring(0, FOLLOW_SPRING);
   // Height comes from the link, not the cursor, so the picture doesn't bob.
@@ -37,10 +39,17 @@ export function PeekLink({
     { stiffness: 90, damping: 22 },
   );
 
+  // Fetched once the page has settled, and only where there's a cursor.
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    return whenSettled(() => setWanted(true));
+  }, []);
+
   const show = (event: React.PointerEvent<HTMLAnchorElement>) => {
     if (event.pointerType !== "mouse") return;
     top.set(event.currentTarget.getBoundingClientRect().top);
     x.jump(event.clientX);
+    setWanted(true);
     setOpen(true);
   };
 
@@ -77,12 +86,15 @@ export function PeekLink({
           className="absolute bottom-3 left-0 block w-[22rem] origin-bottom border border-ink bg-ink p-2"
           style={{ x: "-50%" }}
         >
-          <Image
-            src={image}
-            alt=""
-            sizes="22rem"
-            className="block aspect-video h-auto w-full rounded-md object-cover"
-          />
+          {wanted ? (
+            <Image
+              src={image}
+              alt=""
+              sizes="22rem"
+              loading="eager"
+              className="block aspect-video h-auto w-full rounded-md object-cover"
+            />
+          ) : null}
         </motion.span>
       </motion.span>
     </Link>

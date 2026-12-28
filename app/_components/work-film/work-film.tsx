@@ -5,18 +5,21 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CoverTime } from "~/components/covers/cover-time";
-import { LiveCover } from "~/components/covers/live-cover";
+import { LiveCover, preloadCover } from "~/components/covers/live-cover";
 import { glide, ramp } from "~/components/covers/shader-cover";
 import { BoxLines } from "~/components/ui/box-lines";
 import { BrutalButton } from "~/components/ui/brutal-button";
 import { CornerCells } from "~/components/ui/corner-cells";
 import { cn } from "~/lib/utils";
+import { whenSettled } from "~/lib/when-settled";
 import { close, flight, placeOf, SCREEN, view } from "./camera";
 import { reel, wall } from "./reel";
 
 /** How long the camera looks at the whole wall, and how long a flight takes. */
 const REST = 1.5;
 const FLIGHT = 1.9;
+/** How long to wait for a cover to load before flying to its still picture. */
+const PATIENCE = 2.5;
 /** Move the cursor over a project and it waits this long after you stop. */
 const LINGER = 1200;
 
@@ -35,6 +38,7 @@ export function WorkFilm() {
   const layers = useRef<(HTMLDivElement | null)[]>([]);
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
   const goTo = useRef<(index: number) => void>(() => undefined);
+  const wake = useRef<() => void>(() => undefined);
 
   /** The project named under the frame. */
   const [index, setIndex] = useState(0);
@@ -44,10 +48,14 @@ export function WorkFilm() {
   const [waiting, setWaiting] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [calm, setCalm] = useState(false);
+  /** The wall is a lot of pictures, so the top of the page goes first. */
+  const [built, setBuilt] = useState(false);
+  const reached = useInView(sectionRef, { once: true });
   const onScreen = useInView(sectionRef, { amount: 0.3 });
   const running = onScreen && !paused;
   const runningRef = useRef(running);
   runningRef.current = running;
+  useEffect(() => wake.current(), [running]);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -56,6 +64,16 @@ export function WorkFilm() {
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
+
+  useEffect(() => {
+    if (built) return;
+    const build = () => {
+      setBuilt(true);
+      preloadCover(reel[0]!.project.slug);
+    };
+    if (reached) return build();
+    return whenSettled(build);
+  }, [built, reached]);
 
   // Nothing flies: choosing a project just shows it.
   useEffect(() => {
@@ -74,7 +92,7 @@ export function WorkFilm() {
   useEffect(() => {
     const frame = frameRef.current;
     const plane = wallRef.current;
-    if (calm || !frame || !plane) return;
+    if (calm || !built || !frame || !plane) return;
 
     const columns = Array.from(plane.children) as HTMLElement[];
     const lapOf = (column: number) =>
@@ -107,6 +125,7 @@ export function WorkFilm() {
       time = 0;
       phase = at === null ? "rest" : "play";
       setCast(at === null ? [] : [at]);
+      preloadCover(reel[at === null ? 0 : (at + 1) % reel.length]!.project.slug);
       if (wanted !== null && wanted !== at) leave(wanted);
       wanted = null;
     };
@@ -115,6 +134,7 @@ export function WorkFilm() {
       if (phase === "flight" || phase === "load") wanted = next;
       else if (next !== at) leave(next);
       else time = 0;
+      wake.current();
     };
 
     // The cursor leans the wall, on a delay so it glides.
@@ -127,10 +147,12 @@ export function WorkFilm() {
       target.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
       target.y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
       touched = performance.now();
+      wake.current();
     };
     const onLeave = () => {
       target.x = target.y = 0;
       touched = -Infinity;
+      wake.current();
     };
     frame.addEventListener("pointermove", onMove);
     frame.addEventListener("pointerleave", onLeave);
@@ -138,6 +160,7 @@ export function WorkFilm() {
     let size = { width: frame.clientWidth, height: frame.clientHeight };
     const observer = new ResizeObserver(() => {
       size = { width: frame.clientWidth, height: frame.clientHeight };
+      wake.current();
     });
     observer.observe(frame);
 
@@ -218,7 +241,8 @@ export function WorkFilm() {
     };
 
     let last = performance.now();
-    let request = requestAnimationFrame(function step(now) {
+    let request = 0;
+    const step = (now: number) => {
       request = requestAnimationFrame(step);
       const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
       last = now;
@@ -230,7 +254,12 @@ export function WorkFilm() {
       const live = runningRef.current;
       const busy = phase === "load" || phase === "flight";
       if (!live && !busy) {
-        if (wanted === null) return draw();
+        // Paused, and the wall has stopped leaning: nothing left to draw.
+        if (Math.abs(target.x - lean.x) + Math.abs(target.y - lean.y) < 0.002) {
+          cancelAnimationFrame(request);
+          request = 0;
+        }
+        return draw();
       } else if (!(phase === "play" && now - touched < LINGER)) {
         time += dt;
       }
@@ -240,7 +269,7 @@ export function WorkFilm() {
         leave(at! + 1 < reel.length ? at! + 1 : null);
       } else if (phase === "load") {
         const ready = to === null || layers.current[to]?.querySelector("[data-ready]");
-        if ((ready && time > 0.1) || time > 0.7) {
+        if ((ready && time > 0.1) || time > PATIENCE) {
           phase = "flight";
           time = 0;
         }
@@ -252,17 +281,34 @@ export function WorkFilm() {
         if (time >= FLIGHT) land();
       }
       draw();
+    };
+
+    // Asleep while there's nothing to see, or nothing changing.
+    let seen = false;
+    wake.current = () => {
+      if (!seen || request) return;
+      last = performance.now();
+      request = requestAnimationFrame(step);
+    };
+    const watch = new IntersectionObserver(([entry]) => {
+      seen = !!entry?.isIntersecting;
+      if (seen) return wake.current();
+      cancelAnimationFrame(request);
+      request = 0;
     });
+    watch.observe(frame);
 
     return () => {
       cancelAnimationFrame(request);
+      watch.disconnect();
+      wake.current = () => undefined;
       observer.disconnect();
       frame.removeEventListener("pointermove", onMove);
       frame.removeEventListener("pointerleave", onLeave);
       plane.style.visibility = plane.style.opacity = "";
       setCast([]);
     };
-  }, [calm]);
+  }, [calm, built]);
 
   const step = useCallback(
     (by: number) => goTo.current((index + by + reel.length) % reel.length),
@@ -293,7 +339,7 @@ export function WorkFilm() {
             className="relative aspect-square overflow-hidden rounded-lg bg-ink [container-type:size] md:aspect-[2/1]"
           >
             <div className="absolute inset-0 [perspective:120cqw]">
-              <Wall ref={wallRef} />
+              {built ? <Wall ref={wallRef} /> : null}
               {cast.map((i) => (
                 <Layer
                   key={reel[i]!.project.slug}
@@ -420,6 +466,7 @@ const Wall = React.memo(
     return (
       <div
         ref={ref}
+        data-paused=""
         className="absolute left-1/2 top-1/2 flex origin-[0_0] gap-[1.6cqw]"
         style={{ transform: view(flight(null, null, 0, 2), { x: 0, y: 0 }) }}
       >
@@ -434,11 +481,10 @@ const Wall = React.memo(
             {COPIES.map((copy) =>
               screens.map((screen, row) => (
                 <div key={`${copy}-${row}`} className="pb-[1.6cqw]">
-                  {/* Already the size it's shown at. */}
                   <Image
                     src={screen}
                     alt=""
-                    unoptimized
+                    sizes="(min-width: 768px) 17vw, 20vw"
                     className="aspect-[9/19] h-auto w-full rounded-[1.8cqw] object-cover object-top"
                   />
                 </div>

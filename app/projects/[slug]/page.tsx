@@ -11,6 +11,7 @@ import { BrutalButton } from "~/components/ui/brutal-button";
 import { DisplayHeading } from "~/components/ui/display-heading";
 import { InView } from "~/components/ui/in-view";
 import { getProject, projects, type Project } from "~/lib/projects";
+import { share } from "~/lib/share";
 import { cn } from "~/lib/utils";
 import { Phones } from "./_components/phones";
 
@@ -24,15 +25,12 @@ export function generateMetadata({ params }: Params): Metadata {
   const project = getProject(params.slug);
   if (!project) return { title: "Project not found — Shadrach Esin" };
 
-  return {
+  return share({
     title: `${project.title} — Shadrach Esin`,
     description: project.summary,
-    openGraph: {
-      title: `${project.title} — Shadrach Esin`,
-      description: project.summary,
-      images: [{ url: project.image.src }],
-    },
-  };
+    path: `/projects/${project.slug}`,
+    picture: project.slug,
+  });
 }
 
 const PAD = "px-[calc(var(--unit)*0.36)]";

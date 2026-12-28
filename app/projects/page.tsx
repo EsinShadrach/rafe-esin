@@ -1,17 +1,19 @@
-import type { Metadata } from "next";
 import React from "react";
 import { WorkIcon } from "~/components/icons/work";
 import { NavBar } from "~/components/nav-bar";
 import { BoxLines } from "~/components/ui/box-lines";
 import { DisplayHeading } from "~/components/ui/display-heading";
 import { SplitLabel } from "~/components/ui/split-label";
+import { share } from "~/lib/share";
 import { WorkIndex } from "./_components/work-index";
 
-export const metadata: Metadata = {
+export const metadata = share({
   title: "Projects — Shadrach Esin",
   description:
     "Work by Shadrach Esin: PuntrrAI, Pantech Dynamics, HerSafeSpace, Orbits and more. Mobile apps, web products and the systems behind them.",
-};
+  path: "/projects",
+  picture: "projects",
+});
 
 export default function ProjectsPage() {
   return (

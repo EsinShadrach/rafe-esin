@@ -1,9 +1,7 @@
 import { FolderOpen, Smartphone } from "lucide-react";
 import Link from "next/link";
 import React from "react";
-import { HerSafeSpaceCover } from "~/components/covers/her-safe-space/her-safe-space-cover";
-import { PantechCover } from "~/components/covers/pantech/pantech-cover";
-import { PuntrrCover } from "~/components/covers/puntrr/puntrr-cover";
+import { LiveCover } from "~/components/covers/live-cover";
 import { BrutalButton } from "~/components/ui/brutal-button";
 import { CornerCells } from "~/components/ui/corner-cells";
 import { getProject } from "~/lib/projects";
@@ -25,16 +23,14 @@ export function FeaturedWork() {
       </h2>
 
       <div className="grid gap-y-unit md:grid-cols-2 md:gap-y-0">
-        <WorkCard slug="puntrr" cover={<PuntrrCover />} wide />
+        <WorkCard slug="puntrr" wide />
         {/* The lead's 16:9 picture is 1.5 of these columns wide: 150% * 9/16. */}
         <WorkCard
           slug="pantech"
-          cover={<PantechCover />}
           className="md:col-start-2 md:row-span-2 md:row-start-1 md:mt-[84.375%] md:self-start"
         />
         <WorkCard
           slug="her-safe-space"
-          cover={<HerSafeSpaceCover />}
           className="md:col-start-1 md:row-start-2 md:mt-[calc(var(--unit)*1.85)]"
         />
         <BrutalButton
@@ -50,12 +46,10 @@ export function FeaturedWork() {
 
 function WorkCard({
   slug,
-  cover,
   wide,
   className,
 }: {
   slug: string;
-  cover: React.ReactNode;
   /** Picture runs one column past the title bar, as 16:9 instead of square. */
   wide?: boolean;
   className?: string;
@@ -79,7 +73,7 @@ function WorkCard({
                 wide ? "aspect-video" : "aspect-square",
               )}
             >
-              {cover}
+              <LiveCover slug={slug} />
             </div>
           </div>
           {wide ? (

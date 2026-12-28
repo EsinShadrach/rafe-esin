@@ -17,7 +17,7 @@ import s from "./puntrr-cover.module.css";
 
 // Puntrr's own typeface.
 const grotesk = localFont({
-  src: "../../../app/fonts/SpaceGrotesk.ttf",
+  src: "../../../app/fonts/SpaceGrotesk.woff2",
   weight: "300 700",
   preload: false,
 });
