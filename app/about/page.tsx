@@ -11,6 +11,7 @@ import { SectionHeading } from "~/components/ui/section-heading";
 import { SplitLabel } from "~/components/ui/split-label";
 import { share } from "~/lib/share";
 import { CommitField } from "./_components/commit-field";
+import { OnRepeat } from "./_components/on-repeat";
 import { WorkHistory } from "./_components/work-history";
 
 export const metadata = share({
@@ -48,7 +49,7 @@ export default function AboutPage() {
 
       <CommitField />
 
-      <section className="mt-[calc(var(--unit)*2)] grid md:grid-cols-2">
+      <section className="mt-[calc(var(--unit)*2)] grid grid-cols-1 md:grid-cols-2 md:grid-rows-[auto_1fr]">
         <div>
           <div className={`grid-b bg-paper ${PAD}`}>
             <h2 className="type-title [text-wrap:balance]">
@@ -57,7 +58,7 @@ export default function AboutPage() {
             </h2>
           </div>
         </div>
-        <div className="mt-unit md:mt-[calc(var(--unit)*1.5)]">
+        <div className="mt-unit md:sticky md:top-[calc(var(--unit)*1.5)] md:row-span-2 md:mt-[calc(var(--unit)*1.5)] md:self-start">
           <CornerCells icon={UserRound} className="ml-auto" />
           <div className={`grid-b type-body space-y-5 bg-paper ${PAD}`}>
             <p>
@@ -89,6 +90,7 @@ export default function AboutPage() {
             />
           </div>
         </div>
+        <OnRepeat className="mt-unit md:col-start-1 md:row-start-2" />
       </section>
 
       <section className="mb-36 mt-[calc(var(--unit)*2)]">

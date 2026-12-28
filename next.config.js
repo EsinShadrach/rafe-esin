@@ -6,6 +6,10 @@ const nextConfig = {
     formats: process.env.VERCEL ? ["image/avif", "image/webp"] : ["image/webp"],
     // Every picture's address changes when the picture does.
     minimumCacheTTL: 60 * 60 * 24 * 365,
+    // Album covers, for the record player on About.
+    remotePatterns: [
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
+    ],
   },
 };
 
