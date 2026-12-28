@@ -17,7 +17,7 @@ export default function NotFound() {
 
       <div className="pt-header">
         <div className="relative flex flex-col items-center justify-center w-full py-24 text-center bg-[rgb(249_249_249)] min-h-[35rem]">
-          <BoxLines />
+          <BoxLines now />
 
           <div className="px-6">
             <div className="text-8xl font-black md:text-[12rem] leading-none">

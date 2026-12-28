@@ -27,20 +27,6 @@ const config: Config = {
       transitionTimingFunction: {
         expo: "cubic-bezier(0.19, 1, 0.22, 1)",
       },
-      animation: {
-        height: "height 1s ease-in-out",
-        width: "width 1s ease-in-out",
-      },
-      keyframes: {
-        height: {
-          "0%": { height: "0" },
-          "100%": { height: "100%" },
-        },
-        width: {
-          "0%": { width: "0" },
-          "100%": { width: "100%" },
-        },
-      },
     },
   },
   plugins: [],

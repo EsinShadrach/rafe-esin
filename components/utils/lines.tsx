@@ -15,16 +15,16 @@ export function GridLines({ isWhite }: { isWhite?: boolean }) {
   return (
     <div className="container fixed inset-0 min-h-screen pointer-events-none">
       <div className="relative flex h-full">
-        <div className={`w-full h-full border-l animate-height ${line}`} />
-        <div className={`w-full h-full border-l animate-height ${line}`} />
+        <div className={`w-full h-full border-l page-line ${line}`} />
+        <div className={`w-full h-full border-l page-line ${line}`} />
         <div
-          className={`hidden w-full h-full border-l md:block animate-height ${line}`}
+          className={`hidden w-full h-full border-l md:block page-line ${line}`}
         />
         <div
-          className={`hidden w-full h-full border-l md:block animate-height ${line}`}
+          className={`hidden w-full h-full border-l md:block page-line ${line}`}
         />
         <div
-          className={`absolute top-0 -right-px w-px h-full animate-height ${bg}`}
+          className={`absolute top-0 -right-px w-px h-full page-line ${bg}`}
         />
       </div>
     </div>

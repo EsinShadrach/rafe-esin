@@ -15,7 +15,7 @@ export function HeroSection() {
     <section className="pt-header">
       {/* Translucent, so the grid lines carry on faintly through the box. */}
       <div className="relative bg-paper/70 px-4 py-[calc(var(--unit)*1.05)] text-center">
-        <BoxLines />
+        <BoxLines now />
 
         <SplitLabel left="Founding engineer" right="Mobile, web & cloud">
           <CrossPlatformIcon className="w-[calc(var(--unit)*0.66)]" />

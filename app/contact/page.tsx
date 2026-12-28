@@ -45,7 +45,7 @@ export default function ContactPage() {
 
       <header className="pt-header">
         <div className="relative bg-paper/70 px-4 py-[calc(var(--unit)*0.9)] text-center">
-          <BoxLines />
+          <BoxLines now />
           <SplitLabel left="Open to" right="Full-time">
             <PostIcon className="w-[calc(var(--unit)*0.8)]" />
           </SplitLabel>

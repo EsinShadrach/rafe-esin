@@ -49,10 +49,10 @@ export function NavBar({
 
   useEffect(() => {
     if (isMenuOpen) {
-      // Delay GridLines until container animation finishes (500ms)
+      // The lines start as the panel (500ms) lands.
       const timer = setTimeout(() => {
         setIsContainerVisible(true);
-      }, 500);
+      }, 300);
       return () => clearTimeout(timer);
     } else {
       setIsContainerVisible(false);

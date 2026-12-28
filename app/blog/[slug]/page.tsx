@@ -38,7 +38,7 @@ export default function BlogPostPage({ params }: Params) {
 
       <article className="pt-header">
         <div className="relative w-full py-16 md:py-24 bg-[rgb(249_249_249)]">
-          <BoxLines />
+          <BoxLines now />
 
           <div className="px-6 md:px-12">
             <div className="flex flex-wrap items-center text-sm font-bold tracking-widest uppercase gap-3 opacity-60">

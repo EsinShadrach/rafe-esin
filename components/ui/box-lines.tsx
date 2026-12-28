@@ -2,8 +2,13 @@ import React from "react";
 import { InView } from "~/components/ui/in-view";
 import { cn } from "~/lib/utils";
 
-const EASE_IN = "cubic-bezier(0.55, 0, 0.8, 0.6)";
-const EASE_OUT = "cubic-bezier(0.2, 0.6, 0.3, 1)";
+// One stroke: steady up to the corner, easing off after it.
+const FIRST = { "--ease": "linear", "--time": "0.16s", "--wait": "0s" };
+const SECOND = {
+  "--ease": "cubic-bezier(0.2, 0.6, 0.3, 1)",
+  "--time": "0.28s",
+  "--wait": "0.16s",
+};
 
 const lines = [
   // Top and left leave the top-left corner together...
@@ -20,10 +25,24 @@ const lines = [
  *
  * Top/left sit on the box's own edge; right/bottom sit 1px outside it, so the
  * outline shares edges with neighbouring `grid-b` boxes instead of doubling up.
+ *
+ * `now` is for the box at the top of a page: it draws with the first paint
+ * instead of waiting for the page's scripts.
  */
-export function BoxLines({ className }: { className?: string }) {
+export function BoxLines({
+  now,
+  className,
+}: {
+  now?: boolean;
+  className?: string;
+}) {
+  const Frame = now ? "div" : InView;
   return (
-    <InView aria-hidden amount={0.15} className="absolute inset-0 pointer-events-none">
+    <Frame
+      aria-hidden
+      className={cn("pointer-events-none absolute inset-0", now && "box-now")}
+      {...(now ? {} : { amount: 0.15 })}
+    >
       {lines.map((line) => (
         <span
           key={line.at}
@@ -35,12 +54,11 @@ export function BoxLines({ className }: { className?: string }) {
           style={
             {
               "--from": line.from,
-              "--ease": line.second ? EASE_OUT : EASE_IN,
-              "--wait": line.second ? "0.55s" : "0s",
+              ...(line.second ? SECOND : FIRST),
             } as React.CSSProperties
           }
         />
       ))}
-    </InView>
+    </Frame>
   );
 }

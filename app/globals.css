@@ -343,7 +343,25 @@ html {
 
 [data-visible] .box-line {
   transform: none;
-  transition: transform 0.55s var(--ease) var(--wait);
+  transition: transform var(--time) var(--ease) var(--wait);
+}
+
+@keyframes box-line {
+  from {
+    transform: var(--from);
+  }
+}
+
+.box-now .box-line {
+  transform: none;
+  animation: box-line var(--time) var(--ease) var(--wait) backwards;
+}
+
+/* The page's background lines (components/utils/lines.tsx). */
+.page-line {
+  --from: scaleY(0);
+  transform-origin: top;
+  animation: box-line 0.45s var(--expo) backwards;
 }
 
 @media (scripting: none) {
@@ -362,6 +380,11 @@ html {
   [data-visible] .wipe,
   [data-visible] .box-line {
     transition: none;
+  }
+
+  .box-now .box-line,
+  .page-line {
+    animation: none;
   }
 }
 

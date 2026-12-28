@@ -19,7 +19,7 @@ export function PageHeader({
   return (
     <header className="pt-header text-zinc-900">
       <div className="relative flex w-full py-16 md:py-24 bg-[rgb(249_249_249)]">
-        <BoxLines />
+        <BoxLines now />
 
         <div className="w-full px-6 md:px-12">
           {eyebrow ? (

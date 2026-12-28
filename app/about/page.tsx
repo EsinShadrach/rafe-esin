@@ -28,7 +28,7 @@ export default function AboutPage() {
 
       <header className="pt-header">
         <div className="relative bg-paper/70 px-4 py-[calc(var(--unit)*1.05)] text-center">
-          <BoxLines />
+          <BoxLines now />
           <SplitLabel left="Shipping" right="Since 2020">
             <CommitsIcon className="w-[calc(var(--unit)*0.8)]" />
           </SplitLabel>
