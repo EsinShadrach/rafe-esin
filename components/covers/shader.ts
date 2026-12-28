@@ -1,22 +1,12 @@
 export type Values = Record<string, number | readonly number[]>;
 
-export const VERTEX = `#version 300 es
+const VERTEX = `#version 300 es
   in vec2 at;
   void main() { gl_Position = vec4(at, 0.0, 1.0); }
 `;
 
-/** What a cover needs from whatever draws it. */
-export interface Painter {
-  /** False without WebGL 2: whatever is behind the canvas then stays. */
-  readonly works: boolean;
-  /** Matches the canvas to the size it's shown at. True if that changed it. */
-  resize(): boolean;
-  draw(values: Values): void;
-  picture?(name: string, source: TexImageSource): void;
-}
-
 /** Every cover's shader starts with this. */
-export const SHARED = `#version 300 es
+const SHARED = `#version 300 es
   precision highp float;
   /** The canvas, in pixels. */
   uniform vec2 size;
@@ -64,7 +54,7 @@ export function link(
 }
 
 /** Matches a canvas to the size it's shown at. True if that changed it. */
-export function fit(canvas: HTMLCanvasElement) {
+function fit(canvas: HTMLCanvasElement) {
   if (!canvas.clientWidth || !canvas.clientHeight) return false;
   const ratio = Math.min(
     window.devicePixelRatio || 1,
@@ -113,7 +103,8 @@ export class Numbers {
 }
 
 /** A picture drawn by one fragment shader. */
-export class Shader implements Painter {
+export class Shader {
+  /** False without WebGL 2: whatever is behind the canvas then stays. */
   readonly works: boolean;
   private gl: WebGL2RenderingContext | null;
   private program!: WebGLProgram;
@@ -146,6 +137,7 @@ export class Shader implements Painter {
     gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
   }
 
+  /** Matches the canvas to the size it's shown at. True if that changed it. */
   resize() {
     return fit(this.canvas);
   }

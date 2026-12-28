@@ -79,7 +79,7 @@ html {
 }
 
 /*
- * Shared-edge borders (the the reference `.--grid-b` trick).
+ * Shared-edge borders (the `.--grid-b` trick).
  *
  * A box draws real borders on its top and left only. Its right and bottom
  * lines are pseudo-elements sitting 1px OUTSIDE the box — exactly on the

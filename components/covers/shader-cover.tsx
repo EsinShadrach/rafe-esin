@@ -2,7 +2,7 @@
 import { useInView, useReducedMotion } from "motion/react";
 import React, { useEffect, useRef, useState } from "react";
 import { cn } from "~/lib/utils";
-import { type Painter, Shader, type Values } from "./shader";
+import { Shader, type Values } from "./shader";
 
 export type Now = {
   /** Seconds into the loop. */
@@ -21,8 +21,7 @@ export type Now = {
 
 /** What a cover is made of. Keep it outside the component: it must not change. */
 export type Art = {
-  /** One shader for the whole picture, or something that draws itself. */
-  shader: string | ((canvas: HTMLCanvasElement) => Painter);
+  shader: string;
   /** How long the loop is, in seconds. */
   loop: number;
   /** The second that stands for the whole thing when nothing may move. */
@@ -57,7 +56,7 @@ export function ShaderCover({
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const shaderRef = useRef<Painter>();
+  const shaderRef = useRef<Shader>();
   const timeRef = useRef(0);
   const [ready, setReady] = useState(false);
 
@@ -72,10 +71,7 @@ export function ShaderCover({
     let gone = false;
     const start = () => {
       if (gone) return;
-      shaderRef.current =
-        typeof art.shader === "string"
-          ? new Shader(canvas, art.shader)
-          : art.shader(canvas);
+      shaderRef.current = new Shader(canvas, art.shader);
       setReady(shaderRef.current.works);
     };
     // Letters drawn to a picture need their font first.
@@ -103,7 +99,7 @@ export function ShaderCover({
         const { width, height } = canvas;
         const font = getComputedStyle(root).fontFamily;
         const pictures = art.pictures({ width, height, font });
-        for (const name in pictures) shader.picture?.(name, pictures[name]!);
+        for (const name in pictures) shader.picture(name, pictures[name]!);
       }
       if (canvas.clientWidth && freezeAt !== undefined) show(freezeAt, freezeAt);
     };

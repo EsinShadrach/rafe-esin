@@ -1,11 +1,11 @@
 "use client";
 import React from "react";
-import { type Art, glide, ramp, ShaderCover } from "../shader-cover";
-import { ServerCloud } from "./server-cloud";
+import { type Art, glide, ShaderCover } from "../shader-cover";
+import { HALL } from "./hall";
 
 /**
- * Pantech's cover: a cloud, made of the servers it runs on. They slide in and
- * lock together, then act out what the platform sells.
+ * Pantech's cover: its data hall in Abuja. It's dark until the lights bang on,
+ * bank by bank, then you fly past what it sells and out through its logo.
  */
 export function PantechCover({ still }: { still?: number }) {
   return (
@@ -18,148 +18,76 @@ export function PantechCover({ still }: { still?: number }) {
         <OrbitMark />
         Pantech
       </span>
-      <span
-        data-acts
-        className="absolute bottom-[6.5cqmin] left-[6.5cqmin] flex gap-[3.4cqmin] text-[4cqmin] leading-none"
-      >
-        {ACTS.map((act) => (
-          <span key={act.name} style={{ opacity: 0.45 }}>
-            {act.name}
-          </span>
-        ))}
+      <span className="absolute bottom-[6.5cqmin] left-[6.5cqmin] text-[4cqmin] leading-none">
+        Abuja, Nigeria
       </span>
     </ShaderCover>
   );
 }
 
-/** What's sold, and when each one is acted out, in seconds. */
-const ACTS = [
-  { name: "Servers", from: 0, to: 5.1 },
-  { name: "Kubernetes", from: 5.1, to: 8.4 },
-  { name: "Storage", from: 8.4, to: 11.4 },
-  { name: "Networking", from: 11.4, to: 15 },
-];
-const LOOP = 17;
-/** Play starts here, with the cloud whole, to match the still behind it. */
-const START = 4.7;
+const LOOP = 13.2;
+/** Play starts here, with the lights on, to match the still behind it. */
+const START = 4;
 
-/**
- * The servers that make the shape: which row up from the bottom, the middle,
- * half the width, and how many bays. Two share a row, for the smaller bump.
- */
-const SERVERS = [
-  { row: 0, x: 0.14, half: 1.12, bays: 6 },
-  { row: 1, x: 0.14, half: 1.32, bays: 7 },
-  { row: 2, x: 0.13, half: 1.32, bays: 7 },
-  { row: 3, x: 0.12, half: 1.1, bays: 6 },
-  { row: 4, x: -0.53, half: 0.31, bays: 2 },
-  { row: 4, x: 0.42, half: 0.58, bays: 3 },
-  { row: 5, x: 0.4, half: 0.34, bays: 2 },
+/** What's painted along the hall: how far in, and on which wall. */
+const SIGNS = [
+  { word: "Servers", from: 2.1, side: -1 },
+  { word: "Kubernetes", from: 5.6, side: 1 },
+  { word: "Storage", from: 11.4, side: -1 },
+  { word: "Networking", from: 15.6, side: 1 },
 ];
-/** The row that's added while you watch, the shared row, and a row's height. */
-const ADDED = 2;
-const PAIR = 4;
-const PITCH = 0.216;
-/** Half a server's height. The shader has the same number. */
-const TALL = 0.0995;
+/** How long each word is on the wall, once it's been drawn. */
+let lengths = SIGNS.map(() => 0);
 
-/** Arrives a little too far and settles back. */
-const land = (x: number) => 1 + 2 * (x - 1) ** 3 + (x - 1) ** 2;
+/** How far along the hall you are. Slow, then faster and faster. */
+const travel = (story: number) =>
+  story * 0.16 + 0.155 * Math.pow(Math.max(0, story - 3.6), 2.25);
 
 const art: Art = {
   loop: LOOP,
   poster: 0,
-  frame: ({ t, time, cursor, aspect, root }) => {
-    const s = (t + START) % LOOP;
-    const room = land(ramp(s, 2.7, 3.4));
-    const servers: number[] = [];
-    const lights: number[] = [];
-    SERVERS.forEach((server, i) => {
-      const added = server.row === ADDED;
-      const side = i % 2 ? 1 : -1;
-      const order = i > ADDED ? i - 1 : i;
-      const arrive = added ? 3 : 0.15 + order * 0.2;
-      const away = 1 - land(ramp(s, arrive, arrive + (added ? 0.95 : 1.15)));
-      const leave = ramp(s, 15 + (6 - i) * 0.12, 16.2 + (6 - i) * 0.12) ** 3;
-      // Across and out, but the pair would meet: each goes back its own way.
-      const out = server.row === PAIR ? side : -side;
-      const up = server.row > ADDED ? server.row - 1 + room : server.row;
-      servers.push(
-        server.x + (added ? 1 : side) * away * 3.8 + out * leave * 4,
-        (up - (4 + room) / 2) * PITCH + 0.075,
-        server.half,
-        server.bays,
-      );
-      // Off, then amber while it starts, then live.
-      const boot = added ? 4 : 1.2 + order * 0.16;
-      lights.push(ramp(s, boot, boot + 0.12) + ramp(s, boot + 0.55, boot + 0.7));
+  shader: HALL,
+  pictures: ({ font }) => {
+    const line = 384;
+    const canvas = document.createElement("canvas");
+    canvas.width = line * 8;
+    canvas.height = line * SIGNS.length;
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#fff";
+    ctx.font = `600 ${line * 1.05}px ${font}`;
+    // Not in every browser yet, nor in the types.
+    Object.assign(ctx, { letterSpacing: `${line * -0.035}px` });
+    lengths = SIGNS.map(({ word }, i) => {
+      ctx.fillText(word, 8, line * (i + 0.77));
+      return ((ctx.measureText(word).width + 16) / line) * 0.8;
     });
-
-    const acts = root.querySelector("[data-acts]")?.children;
-    ACTS.forEach((act, i) => {
-      const name = acts?.[i] as HTMLElement | undefined;
-      const opacity = s >= act.from && s < act.to ? "1" : "0.45";
-      if (name && name.style.opacity !== opacity) name.style.opacity = opacity;
-    });
-
-    const between = (from: number, to: number, soft: number) =>
-      glide(s, from, from + soft) * (1 - glide(s, to - soft, to));
-    const pods = between(5.2, 8.3, 0.8);
-    const drawers = between(8.5, 11.3, 0.7);
-
-    // On a squarer card, step back until the whole cloud fits.
-    const zoom = Math.max(1, 1.62 / aspect);
-    const shift = 0.12 * Math.min(1, (zoom - 1) * 4);
-    const hand = { x: cursor.x * zoom + shift, y: cursor.y * zoom };
-
-    const bays: number[] = [];
-    SERVERS.forEach((server, i) => {
-      const x = servers[i * 4]!;
-      const y = servers[i * 4 + 1]!;
-      const wide = server.half / server.bays;
-      const inner = 0.02 + (TALL - 0.02) * pods;
-      for (let n = 0; n < server.bays; n++) {
-        const middle = x - server.half + wide * (2 * n + 1);
-        const first = n === 0;
-        const last = n === server.bays - 1;
-        // How far it's pulled out towards you.
-        const wave = 0.5 + 0.5 * Math.sin(time * 2.7 - middle * 2.3 - i * 1.5);
-        const near = Math.exp(
-          -((middle - hand.x) ** 2 + (y - hand.y) ** 2) * 9,
-        );
-        const pull =
-          drawers * wave ** 3 * 0.34 +
-          pods * 0.05 * Math.sin(time * 3.4 - middle * 4 + i * 1.9) +
-          cursor.held * near * 0.3 * (1 - drawers * 0.5);
-        bays.push(
-          middle,
-          y,
-          wide - 0.0035 - 0.019 * pods,
-          pull,
-          first ? TALL : inner,
-          last ? TALL : inner,
-          i,
-          n,
-        );
-      }
-    });
-
+    return { words: canvas };
+  },
+  frame: ({ t, time, cursor, aspect }) => {
+    const story = (t + START) % LOOP;
+    const z = travel(story);
+    const speed = (travel(story + 0.01) - z) / 0.01;
+    const rush = Math.min(1, speed / 5);
+    const calm = 1 - rush;
+    // Your cursor leans you over, and it's a torch while the lights are off.
+    const lean = cursor.held * (0.3 + 0.7 * calm);
+    const x = Math.sin(time * 0.5) * 0.03 * calm + cursor.x * 0.16 * lean;
+    const y = -0.03 + Math.cos(time * 0.43) * 0.02 * calm + cursor.y * 0.1 * lean;
     return {
       time,
-      bays,
-      "servers[4]": servers,
-      "lights[1]": lights,
-      pods,
-      night: between(11.4, 14.9, 0.7),
-      pitch: PITCH,
-      frame: [zoom, shift],
-      view: [
-        -0.27 + Math.sin(time * 0.5) * 0.05 + cursor.x * 0.16 * cursor.held,
-        0.2 + Math.cos(time * 0.4) * 0.03 - cursor.y * 0.14 * cursor.held,
-      ],
+      story,
+      z,
+      smear: speed * 0.007,
+      white: glide(story, 12.2, 12.82),
+      dark: 1 - glide(story, 0, 0.8),
+      roll: Math.sin(story * 0.8) * 0.05 * rush - cursor.x * 0.03 * lean,
+      lens: (1.12 - 0.34 * rush) * Math.min(1, 0.72 + aspect * 0.16),
+      eye: [x, y - 0.07 * rush],
+      torch: [cursor.x, cursor.y, cursor.held],
+      "signs[4]": SIGNS.flatMap(({ from, side }, i) => [from, lengths[i]!, side, i]),
     };
   },
-  shader: (canvas) => new ServerCloud(canvas),
 };
 
 /** Pantech's mark, as on its site. */
