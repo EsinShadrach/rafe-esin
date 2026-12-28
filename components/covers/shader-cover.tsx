@@ -2,6 +2,7 @@
 import { useInView, useReducedMotion } from "motion/react";
 import React, { useEffect, useRef, useState } from "react";
 import { cn } from "~/lib/utils";
+import { useCoverTime, useLetGo } from "./cover-time";
 import { Shader, type Values } from "./shader";
 
 export type Now = {
@@ -57,13 +58,19 @@ export function ShaderCover({
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const shaderRef = useRef<Shader>();
-  const timeRef = useRef(0);
+  const film = useCoverTime();
+  const timeRef = useRef(film?.from ?? 0);
+  const holdRef = useRef(false);
+  holdRef.current = film?.hold ?? false;
   const [ready, setReady] = useState(false);
 
   const near = useInView(rootRef, { once: true, margin: "600px 0px" });
-  const onScreen = useInView(rootRef, { amount: 0.2 });
+  const inView = useInView(rootRef, { amount: 0.2 });
+  const onScreen = !!film || inView;
   const reduceMotion = useReducedMotion();
   const freezeAt = still ?? (reduceMotion ? art.poster : undefined);
+
+  useLetGo(canvasRef);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -130,19 +137,22 @@ export function ShaderCover({
     area.addEventListener("pointerleave", onLeave);
 
     let last = performance.now();
+    let drawn = false;
     let frame = requestAnimationFrame(function step(now) {
+      frame = requestAnimationFrame(step);
       // Clamped so coming back to the tab doesn't skip half the story.
       const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
       last = now;
-      timeRef.current += dt;
+      if (holdRef.current && drawn) return;
+      if (!holdRef.current) timeRef.current += dt;
       const follow = 1 - Math.exp(-dt * 8);
       cursor.x += (target.x - cursor.x) * follow;
       cursor.y += (target.y - cursor.y) * follow;
       cursor.held += (target.held - cursor.held) * (1 - Math.exp(-dt * 5));
       if (canvas.clientWidth) {
         show(timeRef.current % art.loop, timeRef.current);
+        drawn = true;
       }
-      frame = requestAnimationFrame(step);
     });
 
     return () => {

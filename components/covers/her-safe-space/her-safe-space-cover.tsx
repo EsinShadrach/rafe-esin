@@ -6,6 +6,7 @@ import { CoverStage } from "~/components/covers/cover-stage";
 import { cn } from "~/lib/utils";
 import s from "./her-safe-space-cover.module.css";
 import { LitLetters } from "./light";
+import { useCoverTime, useLetGo } from "../cover-time";
 import { answer, LOOP, steps, voices, voicesAt } from "./voices";
 
 // The app's own typeface, and one that has every letter these languages need.
@@ -33,14 +34,20 @@ export function HerSafeSpaceCover({
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const lettersRef = useRef<LitLetters>();
-  const timeRef = useRef(0);
+  const film = useCoverTime();
+  const timeRef = useRef(film?.from ?? 0);
+  const holdRef = useRef(false);
+  holdRef.current = film?.hold ?? false;
   const [state, setState] = useState<"loading" | "ready" | "flat">("loading");
 
   const near = useInView(rootRef, { once: true, margin: "600px 0px" });
-  const onScreen = useInView(rootRef, { amount: 0.2 });
+  const inView = useInView(rootRef, { amount: 0.2 });
+  const onScreen = !!film || inView;
   const reduceMotion = useReducedMotion();
   const freezeAt =
     state === "flat" ? ANSWERED : still ?? (reduceMotion ? ASKING : undefined);
+
+  useLetGo(canvasRef);
 
   // The letters are drawn to a texture, so their font has to be there first.
   useEffect(() => {
@@ -112,11 +119,15 @@ export function HerSafeSpaceCover({
     area.addEventListener("pointerleave", onLeave);
 
     let last = performance.now();
+    let drawn = false;
     let frame = requestAnimationFrame(function step(now) {
+      frame = requestAnimationFrame(step);
       // Clamped so coming back to the tab doesn't skip half the story.
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      timeRef.current += dt;
+      if (holdRef.current && drawn) return;
+      drawn = true;
+      if (!holdRef.current) timeRef.current += dt;
       const follow = 1 - Math.exp(-dt * 9);
       cursor.x += (target.x - cursor.x) * follow;
       cursor.y += (target.y - cursor.y) * follow;
@@ -126,7 +137,6 @@ export function HerSafeSpaceCover({
         x: free.x + (cursor.x - free.x) * cursor.held,
         y: free.y + (cursor.y - free.y) * cursor.held,
       });
-      frame = requestAnimationFrame(step);
     });
 
     return () => {

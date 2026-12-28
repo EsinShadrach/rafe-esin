@@ -8,6 +8,7 @@ import {
 import React, { useEffect, useRef } from "react";
 import { FOLLOW_SPRING } from "~/lib/motion";
 import { cn } from "~/lib/utils";
+import { useCoverTime } from "./cover-time";
 
 /**
  * Frame for a living cover. Feeds the cursor position to its layers as --px
@@ -28,6 +29,7 @@ export function CoverStage({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const onScreen = useInView(ref);
+  const film = useCoverTime();
   const reduceMotion = useReducedMotion();
   const px = useSpring(0, FOLLOW_SPRING);
   const py = useSpring(0, FOLLOW_SPRING);
@@ -60,7 +62,7 @@ export function CoverStage({
     <motion.div
       ref={ref}
       aria-hidden
-      data-paused={!onScreen || undefined}
+      data-paused={!onScreen || film?.hold || undefined}
       className={cn("cover", className)}
       style={{ ...style, "--px": px, "--py": py } as StageStyle}
     >

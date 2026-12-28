@@ -3,7 +3,7 @@ import { NavBar } from "~/components/nav-bar";
 import ExpertiseSection from "./_components/expertise-section";
 import { FeaturedWork } from "./_components/featured-work";
 import { LatestWriting } from "./_components/latest-writing";
-import { ScreenWall } from "./_components/screen-wall";
+import { WorkFilm } from "./_components/work-film/work-film";
 import { TestimonialsSection } from "./_components/testimonials-section";
 
 export default function Home() {
@@ -11,7 +11,7 @@ export default function Home() {
     <main className="container">
       <NavBar />
       <HeroSection />
-      <ScreenWall />
+      <WorkFilm />
       <ExpertiseSection />
       <FeaturedWork />
       <TestimonialsSection />

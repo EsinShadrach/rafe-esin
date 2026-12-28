@@ -11,6 +11,7 @@ import icon from "~/public/projects/puntrr/icon.webp";
 import matchScreen from "~/public/projects/puntrr/match.webp";
 import pick from "~/public/projects/puntrr/pick.webp";
 import { LedWall } from "./led-wall";
+import { useCoverTime, useLetGo } from "../cover-time";
 import { goals, LOOP, matchAt, wallAt } from "./match";
 import s from "./puntrr-cover.module.css";
 
@@ -38,11 +39,17 @@ export function PuntrrCover({
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const onScreen = useInView(rootRef, { amount: 0.25 });
+  const inView = useInView(rootRef, { amount: 0.25 });
   const reduceMotion = useReducedMotion();
-  const timeRef = useRef(0);
+  const film = useCoverTime();
+  const timeRef = useRef(film?.from ?? 0);
+  const onScreen = !!film || inView;
+  const holdRef = useRef(false);
+  holdRef.current = film?.hold ?? false;
   const wallRef = useRef<LedWall>();
   const freezeAt = still ?? (reduceMotion ? STILL : undefined);
+
+  useLetGo(canvasRef);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -146,11 +153,15 @@ export function PuntrrCover({
     document.fonts.load(`700 20px ${family}`);
     let last = performance.now();
     let clock = timeRef.current;
+    let drawn = false;
     let frame = requestAnimationFrame(function step(now) {
+      frame = requestAnimationFrame(step);
       // Clamped so coming back to the tab doesn't skip half the match.
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      clock += dt;
+      if (holdRef.current && drawn) return;
+      drawn = true;
+      if (!holdRef.current) clock += dt;
       timeRef.current = clock;
       if (cursor) {
         const follow = 1 - Math.exp(-dt * 10);
@@ -159,7 +170,6 @@ export function PuntrrCover({
       }
       show(clock % LOOP);
       draw(clock % LOOP, clock, dt);
-      frame = requestAnimationFrame(step);
     });
 
     return () => {
@@ -175,6 +185,7 @@ export function PuntrrCover({
       <div
         ref={rootRef}
         className={cn(s.root, freezeAt !== undefined && s.frozen)}
+        data-ready
         data-scene="pre"
         data-losing="none"
       >

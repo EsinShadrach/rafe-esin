@@ -154,22 +154,21 @@ export function Footer() {
         <SocialButtons />
       </div>
       <div className="w-full">
-        {/* textLength pins the word to the viewBox width so it can't spill
-            past the edge whatever the font's actual metrics are. */}
+        {/* Set a little wider than the page: R and N carry 9.7 of empty space on
+            either side, and it's their ink that should meet the edge lines. */}
         <svg
-          className="w-full h-auto"
+          className="h-auto w-[calc(100%+1px)] max-w-none overflow-visible"
           viewBox="0 0 810 200"
           preserveAspectRatio="xMidYMax meet"
           role="img"
           aria-label="Rafe Esin"
         >
           <text
-            x="50%"
+            x={-9.7}
             y="85%"
-            textAnchor="middle"
-            textLength={790}
+            textLength={829.4}
             lengthAdjust="spacingAndGlyphs"
-            className="font-black uppercase"
+            className="font-black uppercase selection:bg-black selection:fill-white"
             style={{ fontSize: "168px" }}
           >
             Rafe Esin

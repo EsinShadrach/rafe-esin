@@ -460,9 +460,10 @@ html {
 }
 
 /* Wall of app screens under the hero. */
+/* Each column of the wall is its screens three times over. */
 @keyframes wall-up {
   to {
-    transform: translateY(-50%);
+    transform: translateY(calc(-100% / 3));
   }
 }
 
