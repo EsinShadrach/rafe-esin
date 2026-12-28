@@ -33,11 +33,7 @@ export const metadata: Metadata = {
       "Explore the portfolio of Shadrach Esin, showcasing creative works and projects.",
     siteName: "Shadrach Esin Portfolio",
     locale: "en_US",
-    emails: [
-      "esinshadrachrafe@gmail.com",
-      "shadrachrafeesin@gmail.com",
-      "rafeesin@gmail.com",
-    ],
+    emails: ["rafeesin@gmail.com"],
   },
   twitter: {
     site: "@rafeesin",

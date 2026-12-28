@@ -18,7 +18,7 @@ export function LatestWriting() {
         subtitle="Notes on engineering, architecture, and the craft of shipping."
       />
 
-      <div className="mt-24 border border-black">
+      <div className="mt-24 grid-b">
         {latest.map((post) => (
           <Link key={post.slug} href={`/blog/${post.slug}`} className="block">
             <article className="grid bg-white transition-colors duration-300 border-b border-black md:grid-cols-4 last:border-b-0 hover:bg-black hover:text-white group">

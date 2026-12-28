@@ -1,70 +1,43 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import React from "react";
+import { WorkIcon } from "~/components/icons/work";
 import { NavBar } from "~/components/nav-bar";
-import { PageHeader } from "~/components/ui/page-header";
-import { projects } from "~/lib/projects";
+import { BoxLines } from "~/components/ui/box-lines";
+import { DisplayHeading } from "~/components/ui/display-heading";
+import { SplitLabel } from "~/components/ui/split-label";
+import { WorkIndex } from "./_components/work-index";
 
 export const metadata: Metadata = {
   title: "Projects — Shadrach Esin",
   description:
-    "Selected work by Shadrach Esin: cross-platform mobile apps, web platforms, and the backends behind them.",
+    "Work by Shadrach Esin: PuntrrAI, Pantech Dynamics, HerSafeSpace, Orbits and more. Mobile apps, web products and the systems behind them.",
 };
 
 export default function ProjectsPage() {
   return (
-    <main className="container mx-auto">
+    <main className="container">
       <NavBar />
-      <PageHeader
-        eyebrow="Selected Work"
-        title="Projects"
-        subtitle="Things I've designed, built, and shipped — end to end."
-      />
 
-      <section className="mt-24 md:mt-36">
-        {projects.map((project, index) => (
-          <article
-            key={project.slug}
-            className={`group mb-24 md:mb-36 ${
-              index % 2 === 1 ? "lg:ml-auto lg:w-3/4" : "lg:w-3/4"
-            }`}
-          >
-            <Link href={`/projects/${project.slug}`}>
-              <div className="w-full overflow-hidden bg-black">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  placeholder="blur"
-                  className="hover:scale-[1.03] transition-all duration-300 w-full"
-                />
-              </div>
+      <header className="pt-header">
+        <div className="relative bg-paper/70 px-4 py-[calc(var(--unit)*1.05)] text-center">
+          <BoxLines />
+          <SplitLabel left="Project" right="Index">
+            <WorkIcon className="w-[calc(var(--unit)*0.66)]" />
+          </SplitLabel>
+          <DisplayHeading
+            as="h1"
+            text="Built and *shipped*"
+            className="mt-[calc(var(--unit)*0.36)]"
+          />
+          <p className="type-intro mx-auto mt-[calc(var(--unit)*0.36)] max-w-[46ch]">
+            Football, cloud, fintech, music, safety and news. On most of these I
+            was a founding engineer, or wrote nearly all of the app.
+          </p>
+        </div>
+      </header>
 
-              <div className="relative p-6 py-4 overflow-hidden bg-white border border-t-0 border-black">
-                <div className="absolute inset-0 bg-black -translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.22,1,0.36,1]" />
-                <div className="relative z-10 group-hover:selection:bg-white group-hover:selection:text-black">
-                  <h2 className="text-5xl font-bold lg:text-7xl transition-all duration-300 group-hover:text-white">
-                    {project.title}
-                  </h2>
-                  <div className="flex flex-wrap items-center mt-2 text-sm font-bold tracking-widest uppercase gap-3 opacity-80 group-hover:text-white transition-colors duration-300">
-                    {project.tags.map((tag, tagIndex) => (
-                      <React.Fragment key={tag}>
-                        {tagIndex > 0 ? (
-                          <span className="w-1.5 h-1.5 rounded-full bg-black group-hover:bg-white transition-colors duration-300" />
-                        ) : null}
-                        <span>{tag}</span>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                  <p className="max-w-2xl mt-4 text-base italic font-medium opacity-75 group-hover:text-white transition-colors duration-300">
-                    {project.summary}
-                  </p>
-                </div>
-              </div>
-            </Link>
-          </article>
-        ))}
-      </section>
+      <WorkIndex />
+      <div className="mb-36" />
     </main>
   );
 }

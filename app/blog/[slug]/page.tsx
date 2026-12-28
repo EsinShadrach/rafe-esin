@@ -4,6 +4,7 @@ import React from "react";
 import { NavBar } from "~/components/nav-bar";
 import { BrutalButton } from "~/components/ui/brutal-button";
 import { formatPostDate, getPost, posts } from "~/lib/posts";
+import { BoxLines } from "~/components/ui/box-lines";
 
 type Params = { params: { slug: string } };
 
@@ -35,12 +36,9 @@ export default function BlogPostPage({ params }: Params) {
     <main className="container mx-auto">
       <NavBar />
 
-      <article className="pt-[7.5rem] md:pt-40">
+      <article className="pt-header">
         <div className="relative w-full py-16 md:py-24 bg-[rgb(249_249_249)]">
-          <div className="absolute inset-x-0 top-0 h-px bg-black animate-width" />
-          <div className="absolute inset-y-0 left-0 w-px h-full bg-black animate-height" />
-          <div className="absolute inset-y-0 right-0 w-px h-full bg-black animate-height" />
-          <div className="absolute inset-x-0 bottom-0 h-px bg-black animate-width" />
+          <BoxLines />
 
           <div className="px-6 md:px-12">
             <div className="flex flex-wrap items-center text-sm font-bold tracking-widest uppercase gap-3 opacity-60">

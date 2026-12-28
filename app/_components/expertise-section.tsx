@@ -1,133 +1,109 @@
-"use client";
-import {
-  ArrowRightIcon,
-  CodeIcon,
-  PaletteIcon,
-  ServerIcon,
-  SmartphoneIcon,
-  SparkleIcon,
-} from "lucide-react";
-import { motion } from "motion/react";
+import { ArrowRight, UserRound } from "lucide-react";
 import React from "react";
-import { TextGenerateEffect } from "~/components/ui/text-generate";
+import {
+  MobileIcon,
+  RealtimeIcon,
+  ToolsIcon,
+  WebIcon,
+} from "~/components/icons/expertise";
+import { BrutalButton } from "~/components/ui/brutal-button";
+import { ScrollDrift } from "~/components/ui/scroll-drift";
+import { SectionHeading } from "~/components/ui/section-heading";
 
 const skills = [
   {
-    name: "Mobile Development",
+    name: "Mobile apps",
     description:
-      "Building high-performance, cross-platform mobile apps with Flutter — smooth animations, offline support, and real-world scalability included.",
-    icon: <SmartphoneIcon className="w-10 h-10" />,
-    initialTranslateY: "lg:translate-y-12",
-    hoverTranslateY: "lg:hover:translate-y-4",
+      "Flutter and Swift. 300+ builds of a live sports app, right down to the Dynamic Island.",
+    icon: MobileIcon,
+    drop: 0,
+    drift: 0.5,
   },
   {
-    name: "Backend Development",
+    name: "Web products",
     description:
-      "Designing scalable APIs and robust backend systems, with clean architecture and real-time data where it matters.",
-    icon: <ServerIcon className="w-10 h-10" />,
-    initialTranslateY: "lg:translate-y-28",
-    hoverTranslateY: "lg:hover:translate-y-20",
+      "Next.js and TypeScript. A cloud console that runs servers, clusters, storage and billing.",
+    icon: WebIcon,
+    drop: 1.2,
+    drift: 1.1,
   },
   {
-    name: "UI/UX Design",
+    name: "Real-time systems",
     description:
-      "Creating interfaces that feel intuitive and look stunning — balancing motion, clarity, and responsiveness for modern users.",
-    icon: <PaletteIcon className="w-10 h-10" />,
-    initialTranslateY: "lg:translate-y-14",
-    hoverTranslateY: "lg:hover:translate-y-6",
+      "Go and WebSockets. Films that stay in sync, and a shooter's server ticking 60 times a second.",
+    icon: RealtimeIcon,
+    drop: 0.65,
+    drift: 0.75,
   },
   {
-    name: "Full Stack Development",
+    name: "Developer tools",
     description:
-      "From frontend polish to backend logic — architecting full products with seamless integration between design, code, and deployment.",
-    icon: <CodeIcon className="w-10 h-10" />,
-    initialTranslateY: "lg:translate-y-0",
-    hoverTranslateY: "lg:hover:-translate-y-6",
+      "A Go CLI, SDKs on npm, and a panel that shows every fetch a Next.js server makes.",
+    icon: ToolsIcon,
+    drop: 0,
+    drift: 1.3,
   },
 ];
 
 export default function ExpertiseSection() {
   return (
-    <section className="mt-36 expertise-section">
-      <div className="flex max-w-fit gap-4">
-        <TextGenerateEffect
-          words="Expertise"
-          className="font-black uppercase text-7xl"
+    <section className="mt-[calc(var(--unit)*2)]">
+      <div className="flex flex-wrap items-start justify-between gap-y-10">
+        <SectionHeading
+          title="*Expertise*"
+          subtitle="Four kinds of hard problem I keep saying yes to."
         />
-        <div className="relative opacity-75 -translate-x-6 -translate-y-2">
-          <SparkleIcon
-            className="absolute top-0 left-0 w-10 h-10 sparkle-animate"
-            style={{ animationDelay: "0s" }}
-            strokeWidth={1}
-          />
-          <SparkleIcon
-            className="absolute w-8 h-8 -top-2 left-8 sparkle-animate"
-            style={{ animationDelay: "0.6s" }}
-            strokeWidth={1}
-          />
-          <SparkleIcon
-            className="absolute w-6 h-6 top-6 left-8 sparkle-animate"
-            style={{ animationDelay: "1.2s" }}
-            strokeWidth={1}
-          />
-        </div>
-      </div>
-      <div>
-        <TextGenerateEffect
-          words="What I bring to the table — from concept to code, and polish to performance."
-          className="max-w-xl text-2xl italic font-medium opacity-75"
+        <BrutalButton
+          href="/about"
+          label="More about me"
+          icon={UserRound}
+          className="w-full md:w-col"
         />
       </div>
-      <div className="mt-36">
-        <div className="w-full h-auto lg:h-[31rem] flex flex-wrap lg:flex-nowrap gap-0">
-          {skills.map((skill, index) => (
-            <motion.div
-              key={index}
-              initial={{ y: 40, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{
-                duration: 0.7,
-                delay: index * 0.15,
-                ease: [0.21, 0.47, 0.32, 0.98],
-              }}
-              className="w-1/2 lg:flex-1"
-            >
-              <div
-                className={`${skill.initialTranslateY} ${skill.hoverTranslateY} h-[18rem] lg:h-[24rem] cursor-pointer transition-all duration-300 skill-card group overflow-hidden bg-white`}
-                style={{
-                  border: "1px solid rgba(0,0,0,0.2)",
-                  borderTop: "1px solid rgba(0,0,0,0.4)",
-                  borderBottom: "1px solid rgba(0,0,0,0.4)",
-                }}
-              >
-                <div className="relative w-full h-full p-2">
-                  <div className="flex flex-col justify-between w-full h-full text-black rounded-lg transition-all duration-300 group-hover:bg-black group-hover:text-white">
-                    <div className="flex items-center justify-center mt-6 max-w-fit gap-3">
-                      <div className="opacity-0 -translate-x-16 group-hover:translate-x-5 group-hover:opacity-100 transition-all duration-300">
-                        <ArrowRightIcon className="w-16 h-16" />
-                      </div>
-                      <div className="transition-all duration-300 -translate-x-16 group-hover:translate-x-5">
-                        {skill.icon}
+
+      {/* Uneven on purpose. The cards settle at different speeds as you
+          scroll, but their edges never leave the grid lines. */}
+      <ul className="mt-unit grid grid-cols-2 md:grid-cols-4 md:pb-[calc(var(--unit)*1.2)]">
+        {skills.map((skill) => (
+          <li key={skill.name}>
+            <ScrollDrift drop={skill.drop} drift={skill.drift}>
+              {/* This box stays put and takes the hover. Only what's inside
+                  rises, so a tile can't lift itself off the cursor. */}
+              <div className="group h-full">
+                <div className="grid-b relative h-full min-h-[calc(var(--unit)*4.6)] bg-paper transition-transform duration-500 ease-expo group-hover:-translate-y-[calc(var(--unit)*0.4)]">
+                  {/* Ink panel, inset from the outline by a sliver of paper. */}
+                  <div className="absolute inset-2 rounded-md bg-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="relative flex h-full min-h-[inherit] flex-col justify-between gap-6 overflow-hidden p-[calc(var(--unit)*0.36)] transition-colors duration-300 [--icon-fill:var(--paper)] group-hover:text-paper group-hover:[--icon-fill:var(--ink)]">
+                    <div className="flex items-center">
+                      <ArrowRight
+                        aria-hidden
+                        strokeWidth={1.1}
+                        className="absolute h-10 w-10 -translate-x-20 transition-transform duration-500 ease-expo group-hover:translate-x-0"
+                      />
+                      <div className="h-[calc(var(--unit)*0.8)] w-[calc(var(--unit)*0.8)] transition-transform duration-500 ease-expo group-hover:translate-x-[3.75rem]">
+                        <skill.icon />
                       </div>
                     </div>
 
-                    <div className="px-6 pb-6">
-                      <TextGenerateEffect
-                        words={skill.name}
-                        className="text-2xl font-medium"
-                      />
-                      <div className="mt-2 overflow-hidden text-base opacity-0 max-h-0 translate-y-4 group-hover:max-h-32 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                    {/* As tall as the description, with the name sitting on
+                        top. Shifted down by exactly its own height, it leaves
+                        just the name showing; hovering slides it back up.
+                        Without a hover to give, the description always shows. */}
+                    <div className="relative transition-transform duration-500 ease-expo group-hover:translate-y-0 [@media(hover:hover)]:translate-y-full">
+                      <h3 className="inset-x-0 bottom-full text-[clamp(1.25rem,1.85vw,2.125rem)] font-medium leading-tight tracking-[-0.025em] [@media(hover:hover)]:absolute">
+                        {skill.name}
+                      </h3>
+                      <p className="pt-3 text-[clamp(0.9375rem,1.1vw,1.25rem)] leading-snug transition-opacity duration-300 group-hover:opacity-100 [@media(hover:hover)]:opacity-0">
                         {skill.description}
-                      </div>
+                      </p>
                     </div>
                   </div>
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+            </ScrollDrift>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

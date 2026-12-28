@@ -1,6 +1,7 @@
 import { SparkleIcon } from "lucide-react";
 import React from "react";
 import { TextGenerateEffect } from "~/components/ui/text-generate";
+import { BoxLines } from "~/components/ui/box-lines";
 
 /**
  * Title block that sits under the fixed navbar on every inner page. Mirrors the
@@ -16,12 +17,9 @@ export function PageHeader({
   eyebrow?: string;
 }) {
   return (
-    <header className="pt-[7.5rem] md:pt-40 text-zinc-900">
+    <header className="pt-header text-zinc-900">
       <div className="relative flex w-full py-16 md:py-24 bg-[rgb(249_249_249)]">
-        <div className="absolute inset-x-0 top-0 h-px bg-black animate-width" />
-        <div className="absolute inset-y-0 left-0 w-px h-full bg-black animate-height" />
-        <div className="absolute inset-y-0 right-0 w-px h-full bg-black animate-height" />
-        <div className="absolute inset-x-0 bottom-0 h-px bg-black animate-width" />
+        <BoxLines />
 
         <div className="w-full px-6 md:px-12">
           {eyebrow ? (

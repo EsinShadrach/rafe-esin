@@ -1,130 +1,102 @@
-import { DownloadCloud, SendHorizontal } from "lucide-react";
+import { SendHorizontal, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import React from "react";
+import { CommitsIcon } from "~/components/icons/commits";
 import { NavBar } from "~/components/nav-bar";
+import { ResumeButton } from "~/components/resume-button";
+import { BoxLines } from "~/components/ui/box-lines";
 import { BrutalButton } from "~/components/ui/brutal-button";
-import { PageHeader } from "~/components/ui/page-header";
+import { CornerCells } from "~/components/ui/corner-cells";
+import { DisplayHeading } from "~/components/ui/display-heading";
+import { SectionHeading } from "~/components/ui/section-heading";
+import { SplitLabel } from "~/components/ui/split-label";
+import { CommitField } from "./_components/commit-field";
+import { WorkHistory } from "./_components/work-history";
 
 export const metadata: Metadata = {
   title: "About — Shadrach Esin",
   description:
-    "Shadrach Esin is a mobile and fullstack engineer building cross-platform apps with Flutter, and the web platforms and backends around them.",
+    "Shadrach Rafe Esin is a founding software engineer at PuntrrAI and Pantech Dynamics, building mobile apps, web products and the systems behind them.",
 };
 
-// TODO: replace with your real numbers.
-const stats = [
-  { value: "—", label: "Years shipping" },
-  { value: "—", label: "Apps in stores" },
-  { value: "—", label: "Projects delivered" },
-  { value: "—", label: "Users served" },
-];
-
-// TODO: fill in your actual history — one entry per role.
-const experience: {
-  role: string;
-  company: string;
-  period: string;
-  description: string;
-}[] = [];
+const PAD = "p-[calc(var(--unit)*0.36)] md:p-[calc(var(--unit)*0.5)]";
 
 export default function AboutPage() {
   return (
-    <main className="container mx-auto">
+    <main className="container">
       <NavBar />
-      <PageHeader
-        eyebrow="Mobile · Fullstack · Software Engineer"
-        title="About"
-        subtitle="I build cross-platform apps that don't just work — they wow."
-      />
 
-      <section className="grid mt-24 md:mt-36 lg:grid-cols-2 gap-0">
-        <div className="p-8 border border-black md:p-12">
-          <h2 className="text-4xl font-black uppercase md:text-5xl">
-            Hey, I&apos;m Shadrach
-          </h2>
-          <div className="mt-8 space-y-6 text-lg leading-relaxed md:text-xl">
-            <p>
-              I&apos;m a software engineer who works across mobile and the web.
-              Most of my time goes into Flutter — building cross-platform apps
-              with smooth animations, offline support, and architecture that
-              holds up as the product grows — and into the APIs and backends
-              those apps lean on.
-            </p>
-            <p>
-              I care about the seam where design meets engineering. A feature
-              isn&apos;t done when it works; it&apos;s done when it feels
-              obvious to the person using it and stays fast under real
-              conditions.
-            </p>
-            {/* TODO: add a paragraph on where you're based, how you got here,
-                and what you're looking for next. */}
+      <header className="pt-header">
+        <div className="relative bg-paper/70 px-4 py-[calc(var(--unit)*1.05)] text-center">
+          <BoxLines />
+          <SplitLabel left="Shipping" right="Since 2020">
+            <CommitsIcon className="w-[calc(var(--unit)*0.8)]" />
+          </SplitLabel>
+          <DisplayHeading
+            as="h1"
+            text="I join early and build *most* of it"
+            className="mx-auto mt-[calc(var(--unit)*0.36)] max-w-[12em] [font-size:clamp(2.1rem,4.97vw,6rem)]"
+          />
+          <p className="type-intro mx-auto mt-[calc(var(--unit)*0.36)] max-w-[48ch]">
+            Founding engineer at a sports app and a cloud platform. Here&apos;s
+            my GitHub since 2022, one dot per contribution.
+          </p>
+        </div>
+      </header>
+
+      <CommitField />
+
+      <section className="mt-[calc(var(--unit)*2)] grid md:grid-cols-2">
+        <div>
+          <div className={`grid-b bg-paper ${PAD}`}>
+            <h2 className="type-title [text-wrap:balance]">
+              I&apos;m Shadrach Rafe Esin, a software engineer who works across
+              mobile, web and the servers behind them.
+            </h2>
           </div>
         </div>
-
-        <div className="grid grid-cols-2 border border-black lg:border-l-0">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex flex-col items-center justify-center p-8 text-center border border-black aspect-square"
-            >
-              <div className="text-5xl font-black md:text-7xl">
-                {stat.value}
-              </div>
-              <div className="mt-3 text-sm font-bold tracking-widest uppercase opacity-60">
-                {stat.label}
-              </div>
-            </div>
-          ))}
+        <div className="mt-unit md:mt-[calc(var(--unit)*1.5)]">
+          <CornerCells icon={UserRound} className="ml-auto" />
+          <div className={`grid-b type-body space-y-5 bg-paper ${PAD}`}>
+            <p>
+              I started in 2020 as the only frontend engineer at MagicPitch,
+              moved into mobile with AfroCharts, and now I&apos;m a founding
+              engineer at PuntrrAI and Pantech Dynamics.
+            </p>
+            <p>
+              On a small team there&apos;s nobody to hand things to, so I
+              don&apos;t. I&apos;ve taken a goal from the server to a lock
+              screen in Swift, and a virtual machine from a form in the browser
+              to a line in the terminal.
+            </p>
+            <p>
+              On my own time I built Anda, which keeps a film in sync across
+              rooms, and a 3D shooter that runs in the browser.
+            </p>
+            <p>
+              I&apos;m also finishing a computer science degree at the
+              University of Nigeria, Nsukka, and looking for a full-time role.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2">
+            <ResumeButton />
+            <BrutalButton
+              href="/contact"
+              label="Get in touch"
+              icon={SendHorizontal}
+            />
+          </div>
         </div>
       </section>
 
-      <section className="mt-24 md:mt-36">
-        <h2 className="text-5xl font-black uppercase md:text-7xl">Experience</h2>
-        <div className="mt-12 border border-black">
-          {experience.length > 0 ? (
-            experience.map((item, index) => (
-              <div
-                key={`${item.company}-${index}`}
-                className="grid transition-colors duration-300 border-b border-black md:grid-cols-4 last:border-b-0 hover:bg-black hover:text-white group"
-              >
-                <div className="p-6 text-sm font-bold tracking-widest uppercase opacity-60 md:border-r border-black">
-                  {item.period}
-                </div>
-                <div className="p-6 md:col-span-3">
-                  <div className="text-2xl font-semibold md:text-3xl">
-                    {item.role}
-                  </div>
-                  <div className="mt-1 text-sm font-bold tracking-widest uppercase opacity-60">
-                    {item.company}
-                  </div>
-                  <p className="mt-4 leading-relaxed opacity-80">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))
-          ) : (
-            <div className="p-12 text-lg italic text-center opacity-60">
-              Work history coming soon.
-            </div>
-          )}
+      <section className="mb-36 mt-[calc(var(--unit)*2)]">
+        <SectionHeading
+          title="Where I've *worked*"
+          subtitle="Two startups as a founding engineer, a music app and an AI tool."
+        />
+        <div className="mt-unit">
+          <WorkHistory />
         </div>
-      </section>
-
-      <section className="flex flex-col mt-24 mb-24 md:flex-row gap-0">
-        <BrutalButton
-          href="/resume.pdf"
-          label="Download my resume"
-          icon={DownloadCloud}
-          external
-          className="w-full md:w-1/3"
-        />
-        <BrutalButton
-          href="/contact"
-          label="Get in touch"
-          icon={SendHorizontal}
-          className="w-full md:w-1/3"
-        />
       </section>
     </main>
   );

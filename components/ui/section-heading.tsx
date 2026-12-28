@@ -1,11 +1,11 @@
-"use client";
 import { SparkleIcon } from "lucide-react";
 import React from "react";
-import { TextGenerateEffect } from "~/components/ui/text-generate";
+import { DisplayHeading } from "~/components/ui/display-heading";
+import { cn } from "~/lib/utils";
 
 /**
- * Oversized uppercase section title with the sparkle cluster and an italic
- * subline — the same treatment the Expertise section uses.
+ * Left-aligned section title with the sparkle cluster and a line of intro.
+ * Wrap a word of the title in asterisks to make it 3D.
  */
 export function SectionHeading({
   title,
@@ -17,35 +17,29 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={className}>
-      <div className="flex max-w-fit gap-4">
-        <TextGenerateEffect
-          words={title}
-          className="text-5xl font-black uppercase md:text-7xl"
-        />
-        <div className="relative opacity-75 -translate-x-6 -translate-y-2">
-          <SparkleIcon
-            className="absolute top-0 left-0 w-10 h-10 sparkle-animate"
-            style={{ animationDelay: "0s" }}
-            strokeWidth={1}
-          />
-          <SparkleIcon
-            className="absolute w-8 h-8 -top-2 left-8 sparkle-animate"
-            style={{ animationDelay: "0.6s" }}
-            strokeWidth={1}
-          />
-          <SparkleIcon
-            className="absolute w-6 h-6 top-6 left-8 sparkle-animate"
-            style={{ animationDelay: "1.2s" }}
-            strokeWidth={1}
-          />
+    <div className={cn("px-[calc(var(--unit)*0.36)]", className)}>
+      <div className="flex max-w-fit items-start gap-3">
+        <DisplayHeading text={title} />
+        <div aria-hidden className="relative -mt-5 h-14 w-14 shrink-0">
+          {[
+            { at: "left-0 top-4 h-8 w-8", delay: "0s" },
+            { at: "left-7 top-0 h-7 w-7", delay: "0.6s" },
+            { at: "left-8 top-9 h-4 w-4", delay: "1.2s" },
+          ].map((spark) => (
+            <SparkleIcon
+              key={spark.at}
+              strokeWidth={1.5}
+              className={cn("sparkle-animate absolute", spark.at)}
+              style={{ animationDelay: spark.delay }}
+            />
+          ))}
         </div>
       </div>
       {subtitle ? (
-        <TextGenerateEffect
-          words={subtitle}
-          className="max-w-xl text-xl italic font-medium opacity-75 md:text-2xl"
-        />
+        // Paper behind the words, so the grid line doesn't cut through them.
+        <p className="type-intro mt-5 max-w-[40ch]">
+          <span className="bg-paper box-decoration-clone">{subtitle}</span>
+        </p>
       ) : null}
     </div>
   );

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "Get in touch with Shadrach Esin about mobile, fullstack, and product engineering work.",
 };
 
-const EMAIL = "esinshadrachrafe@gmail.com";
+const EMAIL = "rafeesin@gmail.com";
 
 const channels = [
   {
@@ -25,7 +25,7 @@ const channels = [
   {
     name: "LinkedIn",
     handle: "Shadrach Rafe Esin",
-    href: "https://www.linkedin.com/in/shadrach-rafe-esin-163125271/",
+    href: "https://www.linkedin.com/in/shadrach-rafe-esin",
     icon: Linkedin,
   },
   {
@@ -47,7 +47,7 @@ export default function ContactPage() {
       />
 
       <section className="grid mt-24 md:mt-36 lg:grid-cols-2 gap-0">
-        <div className="flex flex-col justify-center p-8 border border-black md:p-12">
+        <div className="flex flex-col justify-center p-8 grid-b md:p-12">
           <Mail className="w-10 h-10" strokeWidth={1.5} />
           <h2 className="mt-6 text-4xl font-black uppercase md:text-6xl">
             Send a message
@@ -70,7 +70,7 @@ export default function ContactPage() {
           />
         </div>
 
-        <div className="border border-black lg:border-l-0">
+        <div className="grid-b">
           {channels.map((channel) => (
             <Link
               key={channel.name}
@@ -96,14 +96,14 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="p-12 mt-24 mb-24 text-center border border-black md:p-24 bg-[rgb(249_249_249)]">
+      <section className="p-12 mt-24 mb-24 text-center grid-b md:p-24 bg-[rgb(249_249_249)]">
         <h2 className="text-3xl font-black uppercase md:text-5xl">
           Currently open to work
         </h2>
         {/* TODO: update this line — availability, contract vs. full-time,
             timezone, notice period. */}
         <p className="max-w-xl mx-auto mt-4 text-lg italic opacity-75 md:text-xl">
-          Available for select freelance and full-time opportunities.
+          Looking for a full-time engineering role.
         </p>
       </section>
     </main>

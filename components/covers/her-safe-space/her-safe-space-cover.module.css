@@ -1,0 +1,148 @@
+/* Morning. Only seen without WebGL, where the cover stays on the answer. */
+.stage {
+  background: linear-gradient(160deg, #fff1e4, #ffcdb8 55%, #dcbcff);
+}
+
+.root {
+  position: absolute;
+  inset: 0;
+  --edge: 6.5cqmin;
+  --day: 0;
+  /* White on the night, plum on the morning. */
+  color: color-mix(in srgb, #2b0a4d calc(var(--day) * 100%), #fff);
+  letter-spacing: -0.01em;
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Dark until the letters are ready, rather than a flash of morning. */
+.root:not([data-ready]) {
+  background: #0d0318;
+}
+
+.kemi {
+  position: absolute;
+  left: var(--edge);
+  top: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 1.5cqmin;
+  font-size: 3.1cqmin;
+  line-height: 1;
+}
+
+.kemi svg {
+  width: 4.6cqmin;
+}
+
+.languages {
+  position: absolute;
+  inset: auto var(--edge) var(--edge);
+  display: flex;
+  justify-content: space-between;
+  font-size: 2.55cqmin;
+  line-height: 1;
+  opacity: calc(1 - var(--day));
+}
+
+.languages span {
+  opacity: 0.42;
+  transition: opacity 0.35s;
+}
+
+.languages span[data-on] {
+  opacity: 1;
+}
+
+.answer {
+  position: absolute;
+  inset: 16.5cqmin var(--edge) var(--edge);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.answer p {
+  font-size: 9.3cqmin;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+/* It arrives word by word, and leaves all at once. */
+.answer span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+  transition: opacity 0.3s;
+}
+
+.root[data-answered] .answer span {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s calc(var(--i) * 70ms),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 70ms);
+}
+
+.answer li {
+  display: flex;
+  align-items: center;
+  height: 8.6cqmin;
+  border-top: 1px solid #2b0a4d2e;
+  font-size: 3.7cqmin;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(2cqmin);
+  transition: opacity 0.3s;
+}
+
+.answer li b {
+  width: 6cqmin;
+  color: #9825f8;
+  font-weight: inherit;
+}
+
+.root[data-answered] .answer li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s calc(900ms + var(--i) * 260ms),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(900ms + var(--i) * 260ms);
+}
+
+/* 16:9: the answer on the left, what to do on the right. */
+@container (min-aspect-ratio: 14 / 10) {
+  .answer {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 8cqw;
+  }
+
+  .answer p {
+    flex: 1.35;
+    align-self: center;
+    font-size: 11.4cqmin;
+  }
+
+  .answer ol {
+    flex: 1;
+    align-self: center;
+  }
+
+  .languages {
+    justify-content: flex-start;
+    gap: 4cqmin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+  }
+}

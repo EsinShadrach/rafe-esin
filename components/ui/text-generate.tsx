@@ -15,7 +15,9 @@ export const TextGenerateEffect = ({
   duration?: number;
 }) => {
   const [scope, animate] = useAnimate();
-  const isInView = useInView(scope);
+  // Reveal once. Re-blurring every time it leaves the viewport made headings
+  // flicker out when scrolling back up.
+  const isInView = useInView(scope, { once: true });
   let wordsArray = words.split(" ");
 
   useEffect(() => {

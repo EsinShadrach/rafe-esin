@@ -1,132 +1,118 @@
-"use client";
-import { ArrowRight, FolderOpen, Globe, SmartphoneIcon } from "lucide-react";
-import Image from "next/image";
+import { FolderOpen, Smartphone } from "lucide-react";
 import Link from "next/link";
 import React from "react";
+import { HerSafeSpaceCover } from "~/components/covers/her-safe-space/her-safe-space-cover";
+import { PantechCover } from "~/components/covers/pantech/pantech-cover";
+import { PuntrrCover } from "~/components/covers/puntrr/puntrr-cover";
 import { BrutalButton } from "~/components/ui/brutal-button";
-import { SectionHeading } from "~/components/ui/section-heading";
-import { TextGenerateEffect } from "~/components/ui/text-generate";
+import { CornerCells } from "~/components/ui/corner-cells";
+import { getProject } from "~/lib/projects";
 import { cn } from "~/lib/utils";
-import { featuredProjects, type Platform } from "~/lib/projects";
 
 /**
- * Staggered collage: big card left, then two half-width cards pulled up into
- * the empty space beside it. Negative margins (not translates) so the section
- * doesn't leave dead space below the last card.
+ * Three staggered cards on the 4-column grid, straight after Expertise. The
+ * lead spans columns 1-3; the second starts in columns 3-4 exactly where the
+ * lead's picture ends; the third sits back in columns 1-2.
  */
-const layouts = [
-  {
-    article: "lg:w-3/4",
-    caption: "lg:w-2/3",
-    platforms: "lg:w-1/3",
-  },
-  {
-    article: "lg:w-1/2 lg:-mt-48 lg:ml-auto",
-    caption: "",
-    platforms: "w-1/2 max-lg:mx-auto lg:ml-auto",
-  },
-  {
-    article: "lg:w-1/2 lg:-mt-48",
-    caption: "",
-    platforms: "lg:w-1/2",
-  },
-];
-
-const platformIcons: Record<Platform, React.ReactNode> = {
-  Web: <Globe className="group-hover/tile:animate-bounce" />,
-  Mobile: <SmartphoneIcon className="group-hover/tile:animate-bounce" />,
-};
-
 export function FeaturedWork() {
-  // The collage is designed for three cards.
-  const items = featuredProjects.slice(0, layouts.length);
-
   return (
-    <section className="mt-36">
-      <SectionHeading
-        title="Selected Work"
-        subtitle="A few things I've designed, built, and shipped — end to end."
-      />
+    <section
+      aria-labelledby="selected-work"
+      className="mt-[calc(var(--unit)*1.5)]"
+    >
+      <h2 id="selected-work" className="sr-only">
+        Selected work
+      </h2>
 
-      <div className="mt-24">
-        {items.map((project, index) => {
-          const layout = layouts[index];
-          return (
-            <Link
-              key={project.slug}
-              href={`/projects/${project.slug}`}
-              className={cn("block group max-lg:mb-16", layout.article)}
-            >
-              <div className="w-full overflow-hidden bg-black">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  placeholder="blur"
-                  className="group-hover:scale-[1.03] transition-all duration-300 w-full"
-                />
-              </div>
-
-              <div
-                className={cn(
-                  "relative p-6 py-4 overflow-hidden bg-white border border-t-0 border-black",
-                  layout.caption,
-                )}
-              >
-                <div className="absolute inset-0 bg-black -translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.22,1,0.36,1]" />
-                <div className="relative z-10 group-hover:selection:bg-white group-hover:selection:text-black">
-                  <TextGenerateEffect
-                    words={project.title}
-                    className="text-5xl font-bold lg:text-7xl transition-all duration-300 group-hover:text-white"
-                  />
-                  <div className="flex flex-wrap items-center mt-2 text-sm font-bold tracking-widest uppercase gap-3 opacity-80 group-hover:text-white transition-colors duration-300">
-                    {project.tags.map((tag, tagIndex) => (
-                      <React.Fragment key={tag}>
-                        {tagIndex > 0 ? (
-                          <span className="w-1.5 h-1.5 rounded-full bg-black group-hover:bg-white transition-colors duration-300" />
-                        ) : null}
-                        <span>{tag}</span>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className={cn("flex bg-white", layout.platforms)}>
-                {project.platforms.map((platform, platformIndex) => (
-                  <div key={platform} className="w-full bg-black">
-                    <div
-                      className={cn(
-                        "px-0 py-6 overflow-hidden bg-white border border-black hover:-translate-y-3 border-t-transparent group/tile transition-all duration-300 hover:translate-x-3 hover:border-t-black",
-                        platformIndex > 0 && "border-l-0 hover:border-l",
-                      )}
-                    >
-                      <div className="flex px-6 text-lg font-semibold gap-1">
-                        <ArrowRight className="-translate-x-12 transition-all duration-300 group-hover/tile:translate-x-0" />
-                        <div className="group-hover/tile:translate-x-2 transition-all duration-300 group-hover/tile:scale-105 whitespace-nowrap">
-                          {platform}
-                        </div>
-                        <div className="ml-auto">{platformIcons[platform]}</div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-
-      <div className="flex mt-16 lg:mt-24">
-        <div className="hidden w-full lg:block" />
-        <div className="hidden w-full lg:block" />
+      <div className="grid gap-y-unit md:grid-cols-2 md:gap-y-0">
+        <WorkCard slug="puntrr" cover={<PuntrrCover />} wide />
+        {/* The lead's 16:9 picture is 1.5 of these columns wide: 150% * 9/16. */}
+        <WorkCard
+          slug="pantech"
+          cover={<PantechCover />}
+          className="md:col-start-2 md:row-span-2 md:row-start-1 md:mt-[84.375%] md:self-start"
+        />
+        <WorkCard
+          slug="her-safe-space"
+          cover={<HerSafeSpaceCover />}
+          className="md:col-start-1 md:row-start-2 md:mt-[calc(var(--unit)*1.85)]"
+        />
         <BrutalButton
           href="/projects"
-          label="View all projects"
+          label="View all work"
           icon={FolderOpen}
-          className="w-full"
+          className="md:col-start-2 md:row-start-2 md:w-1/2 md:self-end md:justify-self-end"
         />
-        <div className="hidden w-full lg:block" />
       </div>
     </section>
+  );
+}
+
+function WorkCard({
+  slug,
+  cover,
+  wide,
+  className,
+}: {
+  slug: string;
+  cover: React.ReactNode;
+  /** Picture runs one column past the title bar, as 16:9 instead of square. */
+  wide?: boolean;
+  className?: string;
+}) {
+  const project = getProject(slug);
+  if (!project) return null;
+
+  return (
+    <article className={className}>
+      <Link
+        href={`/projects/${project.slug}`}
+        data-cover-area
+        className="group block"
+      >
+        <div className={cn("relative", wide && "md:w-[150%]")}>
+          {/* On hover the picture pulls in from an ink frame. */}
+          <div className="bg-ink">
+            <div
+              className={cn(
+                "relative transition-[clip-path] duration-300 ease-expo [clip-path:inset(0_round_0px)] group-hover:[clip-path:inset(8px_round_8px)] group-focus-visible:[clip-path:inset(8px_round_8px)]",
+                wide ? "aspect-video" : "aspect-square",
+              )}
+            >
+              {cover}
+            </div>
+          </div>
+          {wide ? (
+            <CornerCells
+              icon={Smartphone}
+              className="absolute bottom-0 left-full hidden md:flex"
+            />
+          ) : null}
+        </div>
+
+        <div className="grid-b flex min-h-[calc(var(--unit)*1.39)] items-center justify-between gap-6 bg-paper px-[calc(var(--unit)*0.36)] transition-colors duration-300 group-hover:bg-ink group-hover:text-paper group-focus-visible:bg-ink group-focus-visible:text-paper">
+          <h3 className="type-title">{project.title}</h3>
+          {project.highlight ? (
+            <span className="type-label shrink-0 text-right">
+              {project.highlight}
+            </span>
+          ) : null}
+        </div>
+      </Link>
+
+      {/* Two halves of a two-column card: each label is one grid column. */}
+      {project.about ? (
+        <ul className="grid grid-cols-2">
+          {project.about.map((label) => (
+            <li
+              key={label}
+              className="grid-b flex min-h-[var(--unit)] items-center bg-paper px-[calc(var(--unit)*0.36)] py-2 text-[clamp(0.9375rem,1.08vw,1.25rem)] font-medium leading-tight tracking-[-0.01em]"
+            >
+              {label}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </article>
   );
 }

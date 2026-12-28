@@ -1,24 +1,51 @@
 "use client";
 
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import { RstyRafe } from "~/components/icons/rsty_rafe";
+import { RafeMark, RafeWordmark } from "~/components/icons/rsty_rafe";
+import { ResumeButton } from "~/components/resume-button";
+import { BrutalButton } from "~/components/ui/brutal-button";
+import { cn } from "~/lib/utils";
 import NavbarContainer from "./navbar-container";
 
-export function NavBar() {
+export function NavBar({
+  back,
+}: {
+  /** A way back up, in column 3 of the header row. */
+  back?: { href: string; label: string };
+}) {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isContainerVisible, setIsContainerVisible] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
+      setIsScrolled(window.scrollY > 40);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  // Close on navigation (covers back/forward too, not just menu clicks).
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
 
   useEffect(() => {
     if (isMenuOpen) {
@@ -46,51 +73,77 @@ export function NavBar() {
     };
   }, [isMenuOpen]);
 
+  const collapsed = isScrolled && !isMenuOpen;
+
   return (
     <>
-      <header
-        className={`fixed flex text-white bg-black z-[100]  max-w-fit group transition-all duration-300 ${isScrolled ? "m-5 md:ml-0 md:mt-20 gap-0" : "md:mt-20 mt-10"}`}
-      >
-        <div
-          className={`relative flex flex-col items-center justify-center w-20 h-20 gap-2 transition-all duration-300 group-hover:translate-x-2 group-hover:-translate-y-2 active:scale-95 cursor-pointer overflow-hidden 
-            ${isMenuOpen ? "bg-black border-white/20 border-x border-t" : "bg-white border-black border"}
-            ${isScrolled ? "border-b" : isMenuOpen ? "border-b-white/20" : "border-b-transparent"}
-            `}
+      {/* Columns 3 and 4 of the header row. Unlike the logo they scroll away. */}
+      <div className="container pointer-events-none absolute inset-x-0 top-[var(--top)] z-20 hidden justify-end md:flex">
+        {back ? (
+          <BrutalButton
+            href={back.href}
+            label={back.label}
+            icon={ArrowLeft}
+            className="pointer-events-auto w-1/4"
+          />
+        ) : null}
+        <ResumeButton className="pointer-events-auto w-1/4" />
+      </div>
+
+      <header className="fixed top-[var(--top)] z-[100] flex h-unit">
+        <button
+          type="button"
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="site-menu"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className={cn(
+            "grid-b group flex h-unit w-unit flex-col items-center justify-center gap-[7px] transition-colors duration-300",
+            isMenuOpen
+              ? "grid-b-dark bg-ink text-paper"
+              : "bg-paper text-ink hover:bg-ink hover:text-paper",
+          )}
         >
-          {/* Hamburger lines */}
-          <div
-            className={`w-8 h-0.5 transition-all duration-300 origin-center ${
-              isMenuOpen ? "bg-white rotate-45 translate-y-[10px]" : "bg-black"
-            }`}
-          />
-          <div
-            className={`w-8 h-0.5 transition-all duration-300 ${
-              isMenuOpen ? "bg-white opacity-0" : "bg-black opacity-100"
-            }`}
-          />
-          <div
-            className={`w-8 h-0.5 transition-all duration-300 origin-center ${
-              isMenuOpen
-                ? "bg-white -rotate-45 -translate-y-[10px]"
-                : "bg-black"
-            }`}
-          />
-        </div>
-        <h2
-          className={`flex items-center justify-center transition-all duration-300 text-3xl font-semibold border-l-0 border-white/20
-            ${isMenuOpen ? "border-b-white/20 border-t" : "border border-transparent"}
-            ${isMenuOpen && !isScrolled ? "border-r" : "border-r-0"}
-            ${isScrolled ? "w-0 pr-0" : "pr-6"}
-            `}
+          {["top", "middle", "bottom"].map((bar) => (
+            <span
+              key={bar}
+              className={cn(
+                "h-0.5 w-[34%] bg-current transition duration-300 ease-out",
+                !isMenuOpen && bar === "middle" && "group-hover:scale-x-50",
+                isMenuOpen && bar === "top" && "translate-y-[9px] rotate-45",
+                isMenuOpen && bar === "middle" && "opacity-0",
+                isMenuOpen && bar === "bottom" && "-translate-y-[9px] -rotate-45",
+              )}
+            />
+          ))}
+        </button>
+
+        <Link
+          href="/"
+          aria-label="Rafe Esin, home"
+          className={cn(
+            "flex h-full items-center overflow-hidden bg-ink text-paper transition-[width] duration-700 ease-expo",
+            collapsed
+              ? "w-unit"
+              : "w-[calc(var(--unit)*3)] md:w-[calc(var(--col)-var(--unit))]",
+          )}
         >
-          <RstyRafe />
-        </h2>
+          <span className="grid h-unit w-unit shrink-0 place-items-center">
+            <RafeMark className="w-[46%]" />
+          </span>
+          <RafeWordmark
+            className={cn(
+              "h-[40%] shrink-0 transition duration-500 ease-expo",
+              collapsed ? "translate-x-6 opacity-0" : "opacity-100",
+            )}
+          />
+        </Link>
       </header>
 
       <NavbarContainer
         isMenuOpen={isMenuOpen}
         isContainerVisible={isContainerVisible}
+        onNavigate={() => setIsMenuOpen(false)}
       />
     </>
   );

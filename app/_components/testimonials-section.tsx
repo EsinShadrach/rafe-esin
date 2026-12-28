@@ -57,7 +57,7 @@ export function TestimonialsSection() {
 
       <div
         className={cn(
-          "grid mt-24 border-t border-l border-black",
+          "grid mt-24",
           testimonials.length > 1 && "lg:grid-cols-2",
         )}
       >
@@ -68,7 +68,7 @@ export function TestimonialsSection() {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, delay: (index % 2) * 0.15 }}
-            className="border-b border-r border-black"
+            className="grid-b"
           >
             <Card testimonial={testimonial} />
           </motion.div>

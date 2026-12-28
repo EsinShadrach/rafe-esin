@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import React from "react";
 import { NavBar } from "~/components/nav-bar";
 import { BrutalButton } from "~/components/ui/brutal-button";
+import { BoxLines } from "~/components/ui/box-lines";
 
 export const metadata: Metadata = {
   title: "404 — Shadrach Esin",
@@ -14,12 +15,9 @@ export default function NotFound() {
     <main className="container mx-auto">
       <NavBar />
 
-      <div className="pt-[7.5rem] md:pt-40">
+      <div className="pt-header">
         <div className="relative flex flex-col items-center justify-center w-full py-24 text-center bg-[rgb(249_249_249)] min-h-[35rem]">
-          <div className="absolute inset-x-0 top-0 h-px bg-black animate-width" />
-          <div className="absolute inset-y-0 left-0 w-px h-full bg-black animate-height" />
-          <div className="absolute inset-y-0 right-0 w-px h-full bg-black animate-height" />
-          <div className="absolute inset-x-0 bottom-0 h-px bg-black animate-width" />
+          <BoxLines />
 
           <div className="px-6">
             <div className="text-8xl font-black md:text-[12rem] leading-none">

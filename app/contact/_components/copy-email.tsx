@@ -27,8 +27,10 @@ export function CopyEmail({ email }: { email: string }) {
       type="button"
       onClick={copy}
       aria-label={copied ? "Email address copied" : `Copy ${email} to clipboard`}
-      className="flex items-center justify-between w-full px-6 py-6 text-left transition-all duration-300 bg-white border border-black group hover:-translate-y-1 hover:translate-x-1"
+      className="group block w-full text-left"
     >
+      {/* The button stays put and listens; only its face moves. */}
+      <span className="flex items-center justify-between border border-black bg-white px-6 py-6 transition-transform duration-300 ease-expo group-hover:-translate-y-1 group-hover:translate-x-1">
       <span className="text-base font-semibold break-all md:text-xl">
         {email}
       </span>
@@ -38,6 +40,7 @@ export function CopyEmail({ email }: { email: string }) {
         ) : (
           <Copy className="w-6 h-6 transition-transform duration-300 group-hover:scale-110" />
         )}
+      </span>
       </span>
     </button>
   );

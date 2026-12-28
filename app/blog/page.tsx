@@ -25,7 +25,7 @@ export default function BlogPage() {
 
       <section className="mt-24 mb-24 md:mt-36">
         {sortedPosts.length > 0 ? (
-          <div className="border border-black">
+          <div className="grid-b">
             {sortedPosts.map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`}>
                 <article className="grid transition-colors duration-300 border-b border-black md:grid-cols-4 last:border-b-0 hover:bg-black hover:text-white">
@@ -51,7 +51,7 @@ export default function BlogPage() {
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center p-12 text-center border border-black md:p-24">
+          <div className="flex flex-col items-center justify-center p-12 text-center grid-b md:p-24">
             <PenLine className="w-12 h-12 opacity-40" strokeWidth={1} />
             <h2 className="mt-8 text-4xl font-black uppercase md:text-6xl">
               Nothing here yet

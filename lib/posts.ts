@@ -14,6 +14,9 @@ export type Post = {
 // TODO: write some posts. The index and [slug] routes render off this array.
 export const posts: Post[] = [];
 
+/** Blog links stay out of the nav and footer until this is true. */
+export const hasPosts = posts.length > 0;
+
 export function getPost(slug: string): Post | undefined {
   return posts.find((post) => post.slug === slug);
 }
