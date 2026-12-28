@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight, ArrowUp, Mail, SendHorizontal } from "lucide-react";
+import { ArrowRight, ArrowUp, Layers, Mail, SendHorizontal } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
@@ -71,6 +71,10 @@ function NavItem({
 
 export function Footer() {
   const pathname = usePathname();
+  // On the contact page itself, the big button goes somewhere else.
+  const here = pathname === "/contact";
+  const Badge = here ? Layers : Mail;
+  const Go = here ? ArrowRight : SendHorizontal;
   const [routesHovered, setRoutesHovered] = React.useState<number | null>(null);
 
   return (
@@ -122,20 +126,23 @@ export function Footer() {
           </div>
         </div>
         <div className="w-full min-h-[24rem] bg-ink flex flex-col items-center justify-center p-8 md:p-12 text-center">
-          <Mail className="w-8 h-8 mb-4 text-paper" strokeWidth={1.5} />
+          <Badge className="w-8 h-8 mb-4 text-paper" strokeWidth={1.5} />
           <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase mb-2 text-paper">
-            Get In Touch
+            {here ? "See the work" : "Get In Touch"}
           </h2>
           <p className="text-xl md:text-2xl mb-10 md:mb-12 text-paper/90 tracking-wide font-medium">
-            Let&apos;s work together!
+            {here ? "Everything I've built, in motion" : "Let's work together!"}
           </p>
           {/* The link stays put and listens; only its face moves. */}
-          <Link href="/contact" className="group w-full max-w-2xl md:w-11/12">
+          <Link
+            href={here ? "/projects" : "/contact"}
+            className="group w-full max-w-2xl md:w-11/12"
+          >
             <div className="w-full bg-paper text-ink px-6 py-5 md:px-8 md:py-6 flex items-center justify-between gap-4 transition-transform duration-300 ease-expo group-hover:-translate-y-1 group-hover:translate-x-1">
               <span className="text-base md:text-xl font-bold tracking-widest uppercase text-left">
-                Send a message
+                {here ? "Open the projects" : "Send a message"}
               </span>
-              <SendHorizontal
+              <Go
                 className="w-6 h-6 transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1"
                 strokeWidth={1.5}
               />

@@ -1,0 +1,26 @@
+/* Cut into whole perforations: 21 across and 24 down, whatever their size. */
+.paper {
+  --cell: 8px;
+  position: relative;
+  width: calc(var(--cell) * 21);
+  height: calc(var(--cell) * 24);
+  padding: calc(var(--cell) * 1.25);
+  background: #fff;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - var(--cell))
+      calc(100% - var(--cell)) no-repeat,
+    radial-gradient(circle calc(var(--cell) * 0.3), #0000 94%, #000)
+      calc(var(--cell) / -2) calc(var(--cell) / -2) / var(--cell) var(--cell);
+}
+
+/* The mask would cut a shadow off, so it's cast from outside. */
+.lift {
+  filter: drop-shadow(0 0 0.5px rgb(15 15 15 / 0.7))
+    drop-shadow(0 2px 3px rgb(15 15 15 / 0.22));
+}
+
+@media (min-width: 768px) {
+  .paper {
+    --cell: clamp(9px, 1vw, 18px);
+  }
+}

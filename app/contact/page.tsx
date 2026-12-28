@@ -1,32 +1,34 @@
-import { Github, Linkedin, Mail, SendHorizontal, Twitter } from "lucide-react";
+import { AlarmClock, AtSign, Github, Linkedin, Twitter } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import React from "react";
+import { PostIcon } from "~/components/icons/post";
 import { NavBar } from "~/components/nav-bar";
-import { BrutalButton } from "~/components/ui/brutal-button";
-import { PageHeader } from "~/components/ui/page-header";
-import { CopyEmail } from "./_components/copy-email";
+import { BoxLines } from "~/components/ui/box-lines";
+import { CornerCells } from "~/components/ui/corner-cells";
+import { DisplayHeading } from "~/components/ui/display-heading";
+import { LiftPlate } from "~/components/ui/lift-plate";
+import { SplitLabel } from "~/components/ui/split-label";
+import { Postcard } from "./_components/postcard";
+import { TwoClocks } from "./_components/two-clocks";
 
 export const metadata: Metadata = {
   title: "Contact — Shadrach Esin",
   description:
-    "Get in touch with Shadrach Esin about mobile, fullstack, and product engineering work.",
+    "Send Shadrach Rafe Esin a postcard about a full-time engineering role, something to build, or just to say hello.",
 };
 
-const EMAIL = "rafeesin@gmail.com";
-
-const channels = [
+const elsewhere = [
+  {
+    name: "LinkedIn",
+    handle: "shadrach-rafe-esin",
+    href: "https://www.linkedin.com/in/shadrach-rafe-esin",
+    icon: Linkedin,
+  },
   {
     name: "GitHub",
     handle: "EsinShadrach",
     href: "https://github.com/EsinShadrach",
     icon: Github,
-  },
-  {
-    name: "LinkedIn",
-    handle: "Shadrach Rafe Esin",
-    href: "https://www.linkedin.com/in/shadrach-rafe-esin",
-    icon: Linkedin,
   },
   {
     name: "X",
@@ -38,73 +40,73 @@ const channels = [
 
 export default function ContactPage() {
   return (
-    <main className="container mx-auto">
+    <main className="container">
       <NavBar />
-      <PageHeader
-        eyebrow="Let's work together"
-        title="Contact"
-        subtitle="Got a project, a role, or an idea worth building? I'd like to hear it."
-      />
 
-      <section className="grid mt-24 md:mt-36 lg:grid-cols-2 gap-0">
-        <div className="flex flex-col justify-center p-8 grid-b md:p-12">
-          <Mail className="w-10 h-10" strokeWidth={1.5} />
-          <h2 className="mt-6 text-4xl font-black uppercase md:text-6xl">
-            Send a message
-          </h2>
-          <p className="mt-4 text-lg italic opacity-75 md:text-xl">
-            The fastest way to reach me is email — I read everything and reply
-            to anything real.
-          </p>
-
-          <div className="mt-10">
-            <CopyEmail email={EMAIL} />
-          </div>
-
-          <BrutalButton
-            href={`mailto:${EMAIL}`}
-            label="Open in mail app"
-            icon={SendHorizontal}
-            external
-            className="mt-6"
+      <header className="pt-header">
+        <div className="relative bg-paper/70 px-4 py-[calc(var(--unit)*0.9)] text-center">
+          <BoxLines />
+          <SplitLabel left="Open to" right="Full-time">
+            <PostIcon className="w-[calc(var(--unit)*0.8)]" />
+          </SplitLabel>
+          <DisplayHeading
+            as="h1"
+            text="Send me a *postcard*"
+            className="mx-auto mt-[calc(var(--unit)*0.36)] max-w-[12em] [font-size:clamp(2.1rem,4.97vw,6rem)]"
           />
+          <p className="type-intro mx-auto mt-[calc(var(--unit)*0.36)] max-w-[44ch]">
+            Hiring, building something, or just curious? Fill in the blanks,
+            pick a stamp, and it&apos;s on its way.
+          </p>
         </div>
+      </header>
 
-        <div className="grid-b">
-          {channels.map((channel) => (
-            <Link
-              key={channel.name}
-              href={channel.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between p-8 transition-colors duration-300 border-b border-black md:p-12 last:border-b-0 hover:bg-black hover:text-white group"
-            >
-              <div>
-                <div className="text-sm font-bold tracking-widest uppercase opacity-60">
-                  {channel.name}
-                </div>
-                <div className="mt-2 text-2xl font-semibold md:text-3xl">
-                  {channel.handle}
-                </div>
-              </div>
-              <channel.icon
-                className="w-8 h-8 transition-transform duration-300 shrink-0 group-hover:scale-110"
-                strokeWidth={1.5}
-              />
-            </Link>
-          ))}
+      <Postcard />
+
+      <section
+        aria-label="Time and other ways to reach me"
+        className="mb-36 mt-[calc(var(--unit)*2)] grid md:grid-cols-2"
+      >
+        <div>
+          <CornerCells icon={AlarmClock} />
+          <TwoClocks />
         </div>
-      </section>
-
-      <section className="p-12 mt-24 mb-24 text-center grid-b md:p-24 bg-[rgb(249_249_249)]">
-        <h2 className="text-3xl font-black uppercase md:text-5xl">
-          Currently open to work
-        </h2>
-        {/* TODO: update this line — availability, contract vs. full-time,
-            timezone, notice period. */}
-        <p className="max-w-xl mx-auto mt-4 text-lg italic opacity-75 md:text-xl">
-          Looking for a full-time engineering role.
-        </p>
+        <div className="mt-unit md:mt-[calc(var(--unit)*2)]">
+          <CornerCells icon={AtSign} className="ml-auto" />
+          <ul>
+            {elsewhere.map(({ name, handle, href, icon: Icon }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative block hover:z-10"
+                >
+                  <LiftPlate
+                    className="group relative h-[calc(var(--unit)*1.5)] bg-ink hover:z-10"
+                    faceClassName="grid-b bg-paper"
+                  >
+                    <span className="flex h-full items-center justify-between px-[calc(var(--unit)*0.36)]">
+                      <span>
+                        <span className="block text-[clamp(0.875rem,1vw,1.125rem)] text-[#5c5b57]">
+                          {name}
+                        </span>
+                        <span className="block text-[clamp(1.25rem,1.9vw,2.25rem)] font-semibold tracking-[-0.03em]">
+                          {handle}
+                        </span>
+                      </span>
+                      <Icon
+                        aria-hidden
+                        strokeWidth={1.25}
+                        className="h-8 w-8 shrink-0 transition-transform duration-500 ease-expo group-hover:-rotate-12 group-hover:scale-125"
+                      />
+                    </span>
+                  </LiftPlate>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </main>
   );
